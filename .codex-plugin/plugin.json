@@ -6,8 +6,8 @@
     "name": "fal3",
     "url": "https://github.com/fal3"
   },
-  "homepage": "https://github.com/fal3/claude-skills-collection",
-  "repository": "https://github.com/fal3/claude-skills-collection",
+  "homepage": "https://github.com/fal3/swift-apple-skills",
+  "repository": "https://github.com/fal3/swift-apple-skills",
   "license": "MIT",
   "keywords": [
     "ios",
@@ -36,7 +36,7 @@
       "Read",
       "Write"
     ],
-    "websiteURL": "https://github.com/fal3/claude-skills-collection",
+    "websiteURL": "https://github.com/fal3/swift-apple-skills",
     "defaultPrompt": [
       "Review this Swift feature and choose the right skill.",
       "Help me modernize this Apple platform code safely.",
