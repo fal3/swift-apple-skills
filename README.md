@@ -7,16 +7,16 @@ Reusable guidance for Swift and Apple app development, written for coding agents
 Clone the collection outside your app repository, then choose the skill directory your agent reads. The installer needs Python 3.9 or later and no third-party packages.
 
 ```bash
-git clone https://github.com/fal3/claude-skills-collection.git
-cd claude-skills-collection
+git clone https://github.com/fal3/swift-apple-skills.git
+cd swift-apple-skills
 python3 scripts/install_skills.py --dest "$HOME/.agents/skills"
 ```
 
 On Windows PowerShell, use a copy installation:
 
 ```powershell
-git clone https://github.com/fal3/claude-skills-collection.git
-Set-Location claude-skills-collection
+git clone https://github.com/fal3/swift-apple-skills.git
+Set-Location swift-apple-skills
 py -3 scripts/install_skills.py --dest "$HOME/.agents/skills"
 ```
 
@@ -60,7 +60,7 @@ For local development, `--mode symlink` links to the checkout and reflects edits
 The existing plugin remains available with its published name:
 
 ```text
-/plugin marketplace add https://github.com/fal3/claude-skills-collection
+/plugin marketplace add https://github.com/fal3/swift-apple-skills
 /plugin install ios-swift-skills
 ```
 
@@ -93,7 +93,7 @@ In an agent with native skill support, select a skill from its skill menu or des
 For any agent that can read local files, use a direct instruction:
 
 ```text
-Read /absolute/path/to/claude-skills-collection/skills/ios-accessibility-skill/SKILL.md
+Read /absolute/path/to/swift-apple-skills/skills/ios-accessibility-skill/SKILL.md
 and its relevant linked references. Use that guidance to review this screen's
 VoiceOver order and Dynamic Type layout. Check the app's deployment target first.
 ```
