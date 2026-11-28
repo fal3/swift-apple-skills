@@ -9,7 +9,7 @@ Optimize from evidence. Preserve behavior, accessibility, data correctness, and 
 
 ## Baseline
 
-The copy-ready examples use Xcode 16, Swift 6 language mode with strict concurrency, and iOS 17. Most principles apply to older targets; verify each API against the app's actual minimum. Material from the OS 27 development cycle is beta relative to stable Xcode 26.6 and requires an explicit request, beta labeling, stable fallback, and availability gate.
+The copy-ready examples use Xcode 16, Swift 6 language mode with strict concurrency, and iOS 17. Most principles apply to older targets; verify each API against the app's actual minimum. When comparing profiles, record the OS and toolchain used for each measurement.
 
 ## Measurement workflow
 

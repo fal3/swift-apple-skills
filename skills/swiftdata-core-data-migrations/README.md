@@ -11,7 +11,7 @@ Use this skill to evolve Apple persistence schemas while preserving real user st
 - CloudKit rollout compatibility, rollback limits, and forward recovery
 - Fresh-store, every-upgrade, and copied-production-store testing
 
-Core Data is a supported, mature choice; this skill never treats it as obsolete. OS 27-cycle APIs are beta relative to stable Xcode 26.6 and require an explicit beta toolchain, gates, and a stable fallback.
+Core Data is a supported, mature choice; this skill never treats it as obsolete. Verify the migration path on every supported OS and store version.
 
 ## Contents
 

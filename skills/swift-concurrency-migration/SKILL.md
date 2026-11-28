@@ -101,9 +101,9 @@ Test:
 
 Use runtime race tools as supporting evidence, never as proof that unchecked isolation is safe.
 
-## OS 27 beta boundary
+## Toolchain compatibility
 
-Treat all OS 27-cycle APIs as beta unless the user explicitly opts into a beta toolchain. Keep beta code in an availability-gated branch or beta-only source file, compile it with that beta SDK, and retain a stable Xcode 26 fallback. An availability check cannot make an unknown symbol compile in an older SDK. Do not replace a stable cancellation or bridging pattern with an unverified beta API.
+For a migration that uses newer concurrency features, check the Swift compiler version, language mode and target settings. Use runtime availability checks for OS APIs and a separate build path for syntax or declarations the older toolchain cannot compile.
 
 ## Resources
 

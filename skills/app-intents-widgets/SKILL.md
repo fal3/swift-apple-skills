@@ -98,15 +98,15 @@ Compile the shared types in every consuming target. Test direct intent execution
 
 For widgets, test placeholder/snapshot/timeline generation, every supported family, missing shared data, app-driven reload, offline state, and actual-device scheduling. For controls and Live Activities, test only on supported OS/device surfaces and verify a stable fallback.
 
-## OS 27 beta boundary
+## SDK availability
 
-Stable Xcode 26.6 is the compilation source of truth for this skill. Treat OS 27-cycle App Intents schemas, testing frameworks, or other new symbols as beta. Do not mix their declarations into stable examples. Read [the OS 27 beta boundary](references/os-27-beta-boundary.md) before responding to an explicit beta request.
+Before adopting newer App Intents schemas or testing tools, check [SDK availability and fallbacks](references/os-27-beta-boundary.md) against the project’s deployment targets and CI toolchain.
 
 ## Resources
 
 - [Architecture, execution, and privacy](references/architecture-and-privacy.md)
 - [Widgets and system-surface selection](references/widgets-and-system-surfaces.md)
-- [OS 27 beta boundary and stable fallbacks](references/os-27-beta-boundary.md)
+- [SDK availability and fallbacks](references/os-27-beta-boundary.md)
 - [Stable App Intents example](examples/AppIntentsExample.swift)
 - [Stable WidgetKit timeline example](examples/WidgetTimelineExample.swift)
 - [Positive and negative prompt scenarios](examples/prompts.md)

@@ -4,11 +4,13 @@ Reusable guidance for Swift and Apple app development, written for coding agents
 
 ## Install
 
+The [skills CLI](https://github.com/vercel-labs/skills#install-a-skill) requires Node.js 22.20 or later. From your project directory, run:
+
 ```bash
 npx skills add fal3/claude-skills-collection
 ```
 
-That's it. The [skills CLI](https://github.com/vercel-labs/skills) lets you pick skills and agents (Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, and more), then installs them.
+Select the skills and agents to install them for (Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, and more).
 
 ```bash
 # Everything, globally, no prompts

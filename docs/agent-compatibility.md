@@ -25,9 +25,7 @@ Copy mode is the default and needs Python 3.9 or later. It copies every supporti
 - `SKILL.md`'s `name` matches that installed folder.
 - `agents/openai.yaml`'s `$skill-name` prompt uses the installed folder name.
 
-Every skill's frontmatter `name` is lowercase kebab-case and equals its folder name lowercased, so strict hosts such as Cursor and OpenCode accept the source folders directly, and `npx skills add fal3/claude-skills-collection --skill <name>` works. Releases before 1.4.0 used display names such as "SwiftUI Programming Skill"; the installer still normalizes any such names it finds. Relative paths inside each package stay the same.
-
-For example, `swiftui-programming-skill` keeps its folder name while its installed frontmatter name becomes `swiftui-programming-skill`. The source folder `swift-SpeechAnalyzer-Framework-Expert` installs as `swift-speechanalyzer-framework-expert`, with a matching frontmatter name and default prompt. Select it using the published source spelling:
+SpeechAnalyzer is the one published source folder whose capitalization differs from its skill name. For hosts such as [Cursor](https://cursor.com/docs/skills) that require an exact match, use the lowercase skill name with the skills CLI (`--skill swift-speechanalyzer-framework-expert`), or use Python copy mode. The Python installer takes the source folder spelling and creates a lowercase destination:
 
 ```bash
 python3 scripts/install_skills.py \

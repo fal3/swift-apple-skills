@@ -125,9 +125,9 @@ Maintain three mandatory test lanes:
 
 Assert row counts, stable IDs, required values, relationships, uniqueness, ordering, and application-level invariants. Reopen the migrated store in a new container/process. Test low disk space and an injected migration failure where feasible. Never delete a failed user store as automatic recovery.
 
-## OS 27 beta boundary
+## Toolchain compatibility
 
-Use stable Xcode 26 APIs for the primary plan and compiled examples. If an OS 27-cycle beta introduces a migration API, label it beta, isolate it in a beta-only source path, compile it with that beta SDK, and preserve the stable SwiftData/Core Data path. Runtime `#available` cannot make symbols from an unavailable SDK compile.
+Before adopting a newer migration API, check its availability in the selected SDK. Keep a tested migration path for every OS and store version the app supports. Projects that also build with an older SDK need a build path that excludes unknown declarations.
 
 ## Resources
 

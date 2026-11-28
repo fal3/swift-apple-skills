@@ -8,7 +8,7 @@ Use it for a measured performance symptom, a profiling plan, or a regression tes
 
 ## Compatibility
 
-Examples use Xcode 16, Swift 6 strict concurrency, and iOS 17. Guidance that uses newer APIs must state availability. OS 27-cycle features are beta relative to stable Xcode 26.6 and are excluded unless explicitly requested and gated.
+Examples use Xcode 16, Swift 6 strict concurrency, and iOS 17. Guidance that uses newer APIs must state availability.
 
 ## Contents
 

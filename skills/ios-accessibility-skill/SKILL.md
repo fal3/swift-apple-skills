@@ -14,7 +14,7 @@ Core guidance applies broadly. Copy-ready examples use Xcode 15, Swift 5.9, and 
 - Assistive Access exists as a system experience on iOS/iPadOS 17.
 - `accessibilityAssistiveAccessEnabled` is available from iOS/iPadOS 18.
 - The SwiftUI `AssistiveAccess` scene and `assistiveAccessNavigationIcon` are stable Xcode 26 APIs requiring iOS/iPadOS 26.
-- OS 27-cycle material is beta relative to stable Xcode 26.6. Include it only on explicit request, label it beta, and gate it.
+- Check each accessibility API against the app’s minimum OS. Exercise the fallback with assistive technology on an older supported release.
 
 Always check the user's deployment target before emitting newer API code.
 

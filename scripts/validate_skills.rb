@@ -31,7 +31,7 @@ SKILL_FOLDERS = %w[
 
 EXPECTED_FOLDERS = SKILL_FOLDERS.sort.freeze
 
-EXPECTED_PLUGIN_VERSION = "1.4.0"
+EXPECTED_PLUGIN_VERSION = "1.4.1"
 
 def frontmatter_lines(path, errors)
   lines = path.readlines(chomp: true)

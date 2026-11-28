@@ -13,6 +13,7 @@ Inspect the selected Xcode, Swift compiler, SDK, app deployment targets, test ta
 
 - Keep `import Evaluations` in a development/test target. Locate the framework in the selected Xcode's developer framework search paths if the test target cannot import it.
 - An app targeting OS 26 can keep that deployment floor while a separate evaluation target runs on OS 27. Gate shared declarations with `@available(iOS 27.0, macOS 27.0, *)` as appropriate to the actual targets, and gate invocation with `if #available` where needed.
+- Give the Swift Testing target the required OS 27 deployment floor. A suite-level availability attribute on the example prevents the test macros from expanding in Xcode 27.2.
 - Availability attributes do not make a missing SDK module importable. Exclude evaluation sources from the older-toolchain build, or use a deliberate `#if canImport(Evaluations)` boundary. Report that path as excluded, never as a successful evaluation.
 - Preserve ordinary Swift Testing/XCTest checks of fixtures, scorers, and injected failures on older toolchains. They are useful fallback coverage, not proof of live model quality.
 - An OS 27 run does not establish quality of the model used on OS 26. When models differ across supported OS releases, measure the production OS/model combinations separately with a compatible inference harness; keep those results distinct from the Evaluations runner's results.

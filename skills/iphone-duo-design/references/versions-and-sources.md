@@ -1,13 +1,12 @@
 # Versions and source evidence
 
-Source check: September 17, 2026. Refresh before implementation. The local
-validation toolchain was Xcode 26.6 (17F113), with iOS SDK 26.5. No iPhone Duo
-runtime or physical-device validation was performed for this package.
+Apple source review: September 17, 2026. SDK check: November 28, 2026, using
+Xcode 27.2 (27B52) and iOS SDK 27.2. Duo runtime and physical-device behavior
+remain unverified for this package.
 
 ## Release boundary
 
-Apple's [Duo landing page](https://developer.apple.com/iphone-duo/) listed Xcode
-27.1 beta and the app-preparation article as coming later that month. The
+[Apple released Xcode 27.1 in October](https://developer.apple.com/news/releases/). The
 [preparation talk](https://developer.apple.com/videos/play/tech-talks/111461/)
 describes rebuilding against the iOS 27.1 SDK to adopt the full display and new
 bar behavior. An SDK's build-linked behavior and an app's minimum deployment
@@ -28,22 +27,22 @@ language mode. Do not infer them from the installed compiler version.
 
 ## Verified API availability
 
-These rows reflect Apple's API metadata on the source-check date. They identify
-API families; they do not substitute for checking the exact member signature.
+The Duo and toolbar types below type-checked with an iOS 17 deployment target
+and the listed availability guards. Check individual member availability when adopting them.
 All minimum versions below refer to iOS and iPadOS.
 
 | API | Earliest version | Status at source check |
 | --- | --- | --- |
 | [NavigationSplitView](https://developer.apple.com/documentation/swiftui/navigationsplitview) | 16.0 | Established baseline |
 | [AnyLayout](https://developer.apple.com/documentation/swiftui/anylayout) | 16.0 | Established baseline for preserving view identity when changing layout type |
-| [ArrangementView](https://developer.apple.com/documentation/swiftui/arrangementview) | 27.1 | Beta; not locally compiled |
-| [ReservedRegion](https://developer.apple.com/documentation/swiftui/reservedregion) | 27.1 | Beta; not locally compiled |
-| [UIHingeInteraction](https://developer.apple.com/documentation/uikit/uihingeinteraction) | 27.1 | Beta; not locally compiled |
-| [CameraCaptureAccessory](https://developer.apple.com/documentation/swiftui/cameracaptureaccessory) | 27.1 | Beta; not locally compiled |
-| [AVCaptureDeviceDirectionCoordinator](https://developer.apple.com/documentation/avkit/avcapturedevicedirectioncoordinator) in AVKit | 27.1 | Beta; not locally compiled |
-| [ToolbarItemVisibilityPriority](https://developer.apple.com/documentation/swiftui/toolbaritemvisibilitypriority) | 27.0 | Documented; not locally compiled |
-| [ToolbarOverflowMenu](https://developer.apple.com/documentation/swiftui/toolbaroverflowmenu) | 27.0 | Documented; not locally compiled |
-| [ToolbarVerticalCompressionBehavior](https://developer.apple.com/documentation/swiftui/toolbarverticalcompressionbehavior) | 27.1 | Beta; not locally compiled |
+| [ArrangementView](https://developer.apple.com/documentation/swiftui/arrangementview) | 27.1 | Type reference checked with iOS SDK 27.2 |
+| [ReservedRegion](https://developer.apple.com/documentation/swiftui/reservedregion) | 27.1 | Type reference checked with iOS SDK 27.2 |
+| [UIHingeInteraction](https://developer.apple.com/documentation/uikit/uihingeinteraction) | 27.1 | Type reference checked with iOS SDK 27.2 |
+| [CameraCaptureAccessory](https://developer.apple.com/documentation/swiftui/cameracaptureaccessory) | 27.1 | Type reference checked with iOS SDK 27.2 |
+| [AVCaptureDeviceDirectionCoordinator](https://developer.apple.com/documentation/avkit/avcapturedevicedirectioncoordinator) in AVKit | 27.1 | Type reference checked with iOS SDK 27.2 |
+| [ToolbarItemVisibilityPriority](https://developer.apple.com/documentation/swiftui/toolbaritemvisibilitypriority) | 27.0 | Type reference checked with iOS SDK 27.2 |
+| [ToolbarOverflowMenu](https://developer.apple.com/documentation/swiftui/toolbaroverflowmenu) | 27.0 | Type reference checked with iOS SDK 27.2 |
+| [ToolbarVerticalCompressionBehavior](https://developer.apple.com/documentation/swiftui/toolbarverticalcompressionbehavior) | 27.1 | Type reference checked with iOS SDK 27.2 |
 
 For example, put an implementation that uses `ArrangementView` in an
 `@available(iOS 27.1, *)` declaration and select it with `if #available(iOS 27.1, *)`.

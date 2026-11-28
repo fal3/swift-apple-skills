@@ -12,8 +12,6 @@ Use this package for a new feature architecture or an intentional modernization 
 - Swift 6 language mode with complete strict-concurrency checking
 - iOS/iPadOS 18+ or macOS 15+
 
-OS 27-cycle APIs are beta relative to the installed stable Xcode 26.6 toolchain. They are outside the default guidance and need explicit user intent, labeling, availability gates, and stable fallbacks.
-
 ## Compatibility-first policy
 
 Core Data, Combine/`ObservableObject`, Dispatch/operation queues, and XCTest remain supported tools. This skill recommends alternatives only when the deployment target and feature requirements justify them. Incremental coexistence is often safer than a rewrite:
