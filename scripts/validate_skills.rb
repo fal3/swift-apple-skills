@@ -11,7 +11,7 @@ SKILLS_ROOT = ROOT.join("skills")
 MAX_SKILL_LINES = 500
 
 # Skill names are lowercase kebab-case and match the folder name (lowercased),
-# so `npx skills add fal3/claude-skills-collection --skill <folder>` works.
+# so `npx skills add fal3/swift-apple-skills --skill <folder>` works.
 SKILL_FOLDERS = %w[
   app-intents-widgets
   apple-evaluations

@@ -7,20 +7,20 @@ Reusable guidance for Swift and Apple app development, written for coding agents
 The [skills CLI](https://github.com/vercel-labs/skills#install-a-skill) requires Node.js 22.20 or later. From your project directory, run:
 
 ```bash
-npx skills add fal3/claude-skills-collection
+npx skills add fal3/swift-apple-skills
 ```
 
 Select the skills and agents to install them for (Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, and more).
 
 ```bash
 # Everything, globally, no prompts
-npx skills add fal3/claude-skills-collection --all -g -y
+npx skills add fal3/swift-apple-skills --all -g -y
 
 # One skill for Claude Code
-npx skills add fal3/claude-skills-collection --skill swiftui-programming-skill -a claude-code
+npx skills add fal3/swift-apple-skills --skill swiftui-programming-skill -a claude-code
 
 # See what's available
-npx skills add fal3/claude-skills-collection --list
+npx skills add fal3/swift-apple-skills --list
 ```
 
 Update later with `npx skills update`.
@@ -30,8 +30,8 @@ Update later with `npx skills update`.
 The Python installer needs Python 3.9+ and no packages:
 
 ```bash
-git clone https://github.com/fal3/claude-skills-collection.git
-cd claude-skills-collection
+git clone https://github.com/fal3/swift-apple-skills.git
+cd swift-apple-skills
 python3 scripts/install_skills.py --dest "$HOME/.agents/skills"
 ```
 
@@ -42,7 +42,7 @@ Add `--skill <folder>` to pick skills, `--update` after a `git pull`, or `--dry-
 The existing plugin remains available with its published name:
 
 ```text
-/plugin marketplace add https://github.com/fal3/claude-skills-collection
+/plugin marketplace add https://github.com/fal3/swift-apple-skills
 /plugin install ios-swift-skills
 ```
 
@@ -76,7 +76,7 @@ In an agent with native skill support, select a skill from its skill menu or des
 For any agent that can read local files, use a direct instruction:
 
 ```text
-Read /absolute/path/to/claude-skills-collection/skills/ios-accessibility-skill/SKILL.md
+Read /absolute/path/to/swift-apple-skills/skills/ios-accessibility-skill/SKILL.md
 and its relevant linked references. Use that guidance to review this screen's
 VoiceOver order and Dynamic Type layout. Check the app's deployment target first.
 ```
