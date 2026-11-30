@@ -8,7 +8,7 @@ Use this skill when a product intentionally targets at least two Apple platforms
 
 ## Stable baseline
 
-Examples use Xcode 15 and Swift 5.9 with iOS/iPadOS/Catalyst 17, macOS 14, watchOS 10, tvOS 17, and visionOS 1. Older deployments need explicit compatibility paths. OS 27-cycle features are beta relative to stable Xcode 26.6 and are excluded unless explicitly requested and gated.
+Examples use Xcode 15 and Swift 5.9 with iOS/iPadOS/Catalyst 17, macOS 14, watchOS 10, tvOS 17, and visionOS 1. Older deployments need explicit compatibility paths.
 
 ## Contents
 

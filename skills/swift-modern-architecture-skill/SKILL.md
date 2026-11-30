@@ -14,7 +14,7 @@ Design feature boundaries for the product's actual constraints. “Modern” mea
 - iOS/iPadOS 18 or macOS 15
 - SwiftUI, Observation, and structured concurrency for new feature code where they fit
 
-Ask for the real targets before generating code. For iOS 17, Observation and SwiftData are available, but this package's complete examples intentionally use the iOS 18 baseline. For older deployments, retain supported compatibility paths. OS 27-cycle APIs are beta relative to stable Xcode 26.6; include them only when explicitly requested, clearly labeled, gated with availability checks, and paired with a stable fallback.
+Ask for the real targets before generating code. For iOS 17, Observation and SwiftData are available, but this package's complete examples intentionally use the iOS 18 baseline. For older deployments, retain supported compatibility paths. Keep newer APIs behind availability checks where the project still supports older releases.
 
 ## Activation boundary
 

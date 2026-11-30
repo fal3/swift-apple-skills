@@ -10,7 +10,7 @@ Use this skill for Apple’s stable SpeechAnalyzer-generation transcription APIs
 - DictationTranscriber is unavailable on tvOS and watchOS.
 - Live microphone example: iOS 26 only.
 
-The guidance is validated against Xcode 26.6 and the iOS 26.5 SDK. APIs that appear only in a later beta SDK belong in a beta-only source path plus runtime availability gates; stable Xcode cannot compile unknown symbols hidden only by `#available`. Keep the stable 26 path.
+The examples are type-checked on Xcode 26.6 and Xcode 27.2. When adopting capture or conversion helpers from a newer SDK, isolate declarations that older build tools cannot resolve, add the relevant `#available` runtime gate, and retain the OS 26 transcription path; an older compiler cannot resolve unknown symbols hidden only by `#available`.
 
 ## Correct API model
 

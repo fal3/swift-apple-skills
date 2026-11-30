@@ -399,6 +399,16 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertIn("--dest", result.stderr)
 
+    def test_repository_skills_install_cleanly(self):
+        copy_dest = self.root / "real-copy"
+        with contextlib.redirect_stdout(io.StringIO()):
+            installer.install(copy_dest)
+            installer.install(copy_dest, update=True)
+        manifest = json.loads((copy_dest / installer.MANIFEST).read_text(encoding="utf-8"))
+        expected = {p.name.lower() for p in installer.SOURCE.iterdir() if p.is_dir() and (p / "SKILL.md").is_file()}
+        self.assertEqual(set(manifest["skills"]), expected)
+        self.assertTrue((copy_dest / "swift-speechanalyzer-framework-expert" / "SKILL.md").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

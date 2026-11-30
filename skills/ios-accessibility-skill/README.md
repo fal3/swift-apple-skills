@@ -8,7 +8,7 @@ Use it for iOS/iPadOS accessibility work. Do not activate it for generic visual 
 
 ## Compatibility
 
-Examples use Xcode 15, Swift 5.9, and iOS/iPadOS 17. The skill calls out newer availability: the Assistive Access environment value starts at iOS 18, while the dedicated SwiftUI scene is an iOS 26 API. OS 27-cycle APIs are beta unless a user explicitly requests them.
+Examples use Xcode 15, Swift 5.9, and iOS/iPadOS 17. The skill calls out newer availability: the Assistive Access environment value starts at iOS 18, while the dedicated SwiftUI scene is an iOS 26 API.
 
 ## Contents
 

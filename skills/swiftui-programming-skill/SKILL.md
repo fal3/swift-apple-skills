@@ -18,7 +18,7 @@ The primary examples use Xcode 15, Swift 5.9, and iOS/iPadOS 17 or macOS 14. Swi
 | Toolbars | `.toolbar` | iOS 14, macOS 11, tvOS 14, watchOS 7 | Put controls in the view hierarchy on earlier targets |
 | Modern change handling | zero- or two-parameter `onChange` | iOS 17, macOS 14, tvOS 17, watchOS 10 | Use the one-parameter overload on earlier targets |
 
-APIs from the OS 27 development cycle are beta material relative to the stable Xcode 26.6 toolchain. Discuss them only when explicitly requested, label them beta, and provide stable fallbacks plus `#available` gates.
+For OS 27 APIs, check the selected SDK and provide an availability gate and fallback when the app supports older systems.
 
 ## Workflow
 

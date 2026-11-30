@@ -1,6 +1,6 @@
 # API and compatibility notes
 
-Verified against Apple's live documentation on **2026-09-18**. These notes describe the documented Xcode 27 API, not a local compilation result. The authoring toolchain is Xcode 26.6 and cannot import Evaluations.
+Verified against Apple's live documentation on **2026-09-18**. See the [validation results](../README.md#validation-status) for compilation and execution on Xcode 27.2.
 
 ## Environment and isolation
 

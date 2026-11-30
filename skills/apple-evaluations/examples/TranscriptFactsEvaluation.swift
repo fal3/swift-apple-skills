@@ -1,5 +1,4 @@
 // Xcode 27+, Swift 6 language mode, iOS/macOS 27 Swift Testing target.
-// Syntax-checked on Xcode 26.6; Evaluations compilation/runtime unverified here.
 // This is a standalone teaching feature. Adapt the injected generate closure to
 // the app's real service rather than maintaining a separate evaluation prompt.
 #if os(iOS) || os(macOS)
@@ -113,7 +112,6 @@ struct TranscriptFactsEvaluation: Evaluation {
     }
 }
 
-@available(iOS 27.0, macOS 27.0, macCatalyst 27.0, *)
 struct TranscriptFactsEvaluationTests {
     static let live = TranscriptFactsEvaluation(generate: { transcript in
         try await TranscriptFactExtractor.extract(transcript)

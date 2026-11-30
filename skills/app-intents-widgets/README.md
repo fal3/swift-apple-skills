@@ -11,14 +11,14 @@ Use this skill to expose app capabilities through stable App Intents and to sele
 - Deep links, `NSUserActivity` handoff, and safe fallbacks
 - Target/deployment discovery and cross-target verification
 
-Stable Xcode 26.6 APIs are the baseline. OS 27-cycle App Intents additions are beta, require an explicit beta toolchain and availability/build gates, and must retain a stable fallback.
+The examples use APIs available in Xcode 26.6. Check deployment and SDK requirements when adopting newer App Intents features.
 
 ## Contents
 
 - [Skill guidance](SKILL.md)
 - [Architecture and privacy](references/architecture-and-privacy.md)
 - [Widgets and system surfaces](references/widgets-and-system-surfaces.md)
-- [OS 27 beta boundary](references/os-27-beta-boundary.md)
+- [SDK availability](references/os-27-beta-boundary.md)
 - [Compile-checked App Intents example](examples/AppIntentsExample.swift)
 - [Compile-checked iOS 17+ WidgetKit example](examples/WidgetTimelineExample.swift)
 - [Prompt scenarios](examples/prompts.md)

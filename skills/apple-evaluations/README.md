@@ -16,7 +16,7 @@ The iOS/macOS Swift example includes a small live Foundation Models extractor an
 
 ## Validation status
 
-API references were checked against Apple's live documentation on 2026-09-18. The authoring machine has Xcode 26.6 (Swift 6.3.3), which has no Evaluations module. The example is syntax-checked here; compilation and execution of the Evaluations path require Xcode 27 and remain unverified. The repository checker reports that distinction explicitly.
+On November 28, 2026, Xcode 27.2 (Swift 6.4.2) type-checked the example for macOS 27 and the iOS 27 simulator. Both negative controls passed in a macOS Swift Testing target. The live extraction test failed its thresholds: the on-device model reported `modelNotReady` and produced no outputs. Rerun on a model-ready destination to measure live quality.
 
 With an appropriate Xcode selected, run `REQUIRE_EVALUATIONS=1 bash scripts/typecheck_examples.sh` from the repository root. The environment flag makes a missing Evaluations SDK fail validation instead of accepting syntax-only coverage. To execute the example, add it to an OS 27 Swift Testing target with developer framework search paths enabled, and run that target on a model-capable destination. Keep the live test distinct from the negative controls when recording results.
 
