@@ -285,7 +285,7 @@ def install_packages(destination, packages, update, dry_run=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dest", type=Path, required=True, help="Destination skills directory; no host is assumed")
-    parser.add_argument("--mode", choices=("copy", "symlink"), default="copy", help="Copy normalizes legacy names; symlink preserves original metadata")
+    parser.add_argument("--mode", choices=("copy", "symlink"), default="copy", help="Copy normalizes folder and prompt casing; symlink preserves original folder names")
     parser.add_argument("--skill", action="append", help="Source skill folder to install; repeat to select several (default: all)")
     parser.add_argument("--update", action="store_true", help="Replace only unchanged installer-managed entries")
     parser.add_argument("--dry-run", action="store_true", help="Check and display the plan without writing")

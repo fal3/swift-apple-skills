@@ -61,4 +61,4 @@ skills/<skill-name>/
 
 ## Installer validation
 
-Run `python3 -m unittest discover -s tests -p 'test_*.py'` for filesystem regressions on any supported operating system. The installer requires Python 3.9 or later. Copy mode normalizes legacy names in installed packages; published source names stay unchanged.
+Run `python3 -m unittest discover -s tests -p 'test_*.py'` for filesystem regressions on any supported operating system. The installer requires Python 3.9 or later. Copy mode normalizes folder and prompt casing in installed packages; published source folders stay unchanged.

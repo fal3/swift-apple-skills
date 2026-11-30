@@ -52,7 +52,7 @@ description: <What the skill does, when to use it, and when not to use it>
 ---
 ```
 
-New skills use a lowercase kebab-case `name` matching their directory. Preserve the published `name` value of an existing skill unless a compatibility plan accompanies the change. Hosts use `description` for implicit activation, so front-load useful trigger terms and include exclusions.
+Skill `name` fields must be lowercase kebab-case and equal the directory name lowercased. Hosts use `description` for implicit activation, so front-load useful trigger terms and include exclusions.
 
 ### Creating New Skills
 

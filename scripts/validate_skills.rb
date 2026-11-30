@@ -32,6 +32,7 @@ SKILL_FOLDERS = %w[
 EXPECTED_FOLDERS = SKILL_FOLDERS.sort.freeze
 
 EXPECTED_PLUGIN_VERSION = "1.4.1"
+EXPECTED_REPOSITORY_URL = "https://github.com/fal3/swift-apple-skills"
 
 def frontmatter_lines(path, errors)
   lines = path.readlines(chomp: true)
@@ -228,10 +229,15 @@ if codex_manifest
   errors << ".codex-plugin/plugin.json must preserve name ios-swift-skills" unless codex_manifest["name"] == "ios-swift-skills"
   errors << ".codex-plugin/plugin.json must point skills to ./skills/" unless codex_manifest["skills"] == "./skills/"
   errors << ".codex-plugin/plugin.json version must be #{EXPECTED_PLUGIN_VERSION}" unless codex_manifest["version"] == EXPECTED_PLUGIN_VERSION
+  errors << ".codex-plugin/plugin.json repository must be #{EXPECTED_REPOSITORY_URL}" unless codex_manifest["repository"] == EXPECTED_REPOSITORY_URL
+  errors << ".codex-plugin/plugin.json homepage must be #{EXPECTED_REPOSITORY_URL}" unless codex_manifest["homepage"] == EXPECTED_REPOSITORY_URL
+  website_url = codex_manifest.is_a?(Hash) && codex_manifest["interface"].is_a?(Hash) ? codex_manifest["interface"]["websiteURL"] : nil
+  errors << ".codex-plugin/plugin.json interface.websiteURL must be #{EXPECTED_REPOSITORY_URL}" unless website_url == EXPECTED_REPOSITORY_URL
 end
 if claude_manifest
   errors << ".claude-plugin/plugin.json must preserve name ios-swift-skills" unless claude_manifest["name"] == "ios-swift-skills"
   errors << ".claude-plugin/plugin.json version must be #{EXPECTED_PLUGIN_VERSION}" unless claude_manifest["version"] == EXPECTED_PLUGIN_VERSION
+  errors << ".claude-plugin/plugin.json repository must be #{EXPECTED_REPOSITORY_URL}" unless claude_manifest["repository"] == EXPECTED_REPOSITORY_URL
 end
 
 marketplace = parsed_json[ROOT.join(".claude-plugin", "marketplace.json")]
