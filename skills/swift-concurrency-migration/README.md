@@ -11,7 +11,7 @@ Use this skill to move an Apple-platform target or Swift package toward Swift 6 
 - Diagnostic-led migration waves and narrow legacy callback/delegate bridges
 - Compile-time and runtime verification
 
-OS 27-cycle APIs are treated as beta relative to stable Xcode 26.6. They require explicit opt-in, beta-SDK compilation, availability gates, and a stable fallback.
+Check compiler requirements separately from the OS availability of each API.
 
 ## Contents
 

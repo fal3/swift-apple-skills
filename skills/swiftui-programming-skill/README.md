@@ -10,8 +10,6 @@ Use it for SwiftUI-specific implementation or review. Do not use it for UIKit/Ap
 
 Primary examples target Xcode 15, Swift 5.9, iOS/iPadOS 17, and macOS 14. The skill also explains supported compatibility paths for earlier deployments, including `NavigationView` and `ObservableObject`; newer APIs must be gated at their real availability.
 
-OS 27-cycle APIs are considered beta relative to stable Xcode 26.6 and are included only when explicitly requested with labels, fallbacks, and availability checks.
-
 ## Contents
 
 - [Skill guidance](SKILL.md)

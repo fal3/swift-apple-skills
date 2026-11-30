@@ -20,8 +20,7 @@ for the user. Preserve existing platform support unless the user requests a chan
 
 Read [versions and sources](references/versions-and-sources.md) before proposing
 Duo-specific symbols. Refresh the official sources when implementation depends
-on their current availability. The source snapshot is dated September 17, 2026;
-it is not a claim about the SDK available in a future session.
+on their current availability. The version table records the SDK used to check each declaration.
 
 Keep three evidence categories separate:
 

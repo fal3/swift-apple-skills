@@ -46,7 +46,7 @@ jobs:
         uses: actions/checkout@v7.0.1
 
       - name: Set up Python
-        uses: actions/setup-python@v7.0.0
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: ${{ matrix.python }}
 
@@ -54,10 +54,21 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_install_skills.py'
 
   validate:
-    runs-on: macos-26
+    name: Swift examples (Xcode ${{ matrix.xcode }})
+    strategy:
+      matrix:
+        include:
+          - runner: macos-26
+            xcode: "26.6"
+            require_evaluations: "0"
+          - runner: xcode-27
+            xcode: "27.2"
+            require_evaluations: "1"
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
     env:
-      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+      DEVELOPER_DIR: /Applications/Xcode_${{ matrix.xcode }}.app/Contents/Developer
+      REQUIRE_EVALUATIONS: ${{ matrix.require_evaluations }}
 
     steps:
       - name: Check out repository

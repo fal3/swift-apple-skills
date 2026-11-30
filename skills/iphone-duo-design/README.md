@@ -33,10 +33,10 @@ SwiftUI and Observation APIs. It was typechecked for the iOS device and simulato
 with Xcode 26.6 and SDK 26.5 in Swift 6 mode on September 17, 2026. This establishes
 source compatibility with those configurations; no runtime UI test is claimed.
 
-Apple's Duo landing page listed Xcode 27.1 beta as coming later in September at
-the source check. Some Duo API reference pages were already available and marked
-beta. The package includes guidance for those APIs but no claimed compile-tested
-Duo implementation. Refresh the sources before using them.
+Xcode 27.2 also type-checks the editor for iOS device and simulator. The
+Duo-specific API names in the [version table](references/versions-and-sources.md)
+were checked against the iOS 27.2 SDK. Exercise layout transitions and camera
+direction changes on the intended destination before reporting runtime readiness.
 
 The example keeps edits in memory for one scene's lifetime. It does not persist
 documents across process termination, synchronize multiple windows, or implement
