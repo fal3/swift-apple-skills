@@ -28,17 +28,22 @@ hosts without skill discovery. A representative request is:
 
 ## Version and validation limits
 
-The example requires Swift 5.9, Xcode 15, and iOS 17 or later. It uses established
-SwiftUI and Observation APIs. It was typechecked for the iOS device and simulator
-with Xcode 26.6 and SDK 26.5 in Swift 6 mode on September 17, 2026. This establishes
-source compatibility with those configurations; no runtime UI test is claimed.
+The editor targets iOS 17 or later with Swift 5.9 and Xcode 15 as its
+baseline. See the [version table](references/versions-and-sources.md)
+for newer APIs. The repository's separate UI test target uses an iOS 27
+simulator. It checks editing and playback across layout changes. Record
+whether you exercised rotation, resizing or an actual hinge transition.
+Verify camera behavior and physical reach on the intended hardware.
 
-Xcode 27.2 also type-checks the editor for iOS device and simulator. The
-Duo-specific API names in the [version table](references/versions-and-sources.md)
-were checked against the iOS 27.2 SDK. Exercise layout transitions and camera
-direction changes on the intended destination before reporting runtime readiness.
+## Try a live edit
 
-The example keeps edits in memory for one scene's lifetime. It does not persist
-documents across process termination, synchronize multiple windows, or implement
-camera capture. The report template makes those separate validation decisions
-visible. Design readiness is not Apple certification or App Review approval.
+Place `AdaptiveEditor()` in a window group. Pass a bundled movie URL to
+`AdaptiveEditor(localClip:)` to show one reference clip across that scene's
+drafts. The scene owns the player. Opening a second window creates a separate
+notebook. Closing the app discards its in-memory state.
+
+With Xcode 16 and iOS 18 or later, the example binds each draft's
+[text selection](https://developer.apple.com/documentation/swiftui/textselection)
+above the split view. The iOS 17 path keeps edits and navigation while the
+system manages the caret. Follow the [live transition exercise](references/verification.md)
+to record the behavior on a specific runtime.

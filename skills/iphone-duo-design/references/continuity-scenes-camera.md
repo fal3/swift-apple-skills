@@ -17,8 +17,22 @@ Engineering recommendations:
 - Test rapid transitions during saving, recording, playback, and authentication.
   Reconfiguration should be cancelable and idempotent where the operation permits.
 
-The [editor example](../examples/AdaptiveEditor.swift) demonstrates only the first
-ownership boundary. Add storage and restoration appropriate to the actual app.
+The [editor example](../examples/AdaptiveEditor.swift) gives each scene one
+notebook, one selected draft ID and one optional reference player. The split
+view adapts in place. A repeated task with the same clip URL leaves the current
+item and playback position alone. Changing the clip pauses the old player.
+
+Use a stable document ID when a change of document should reset a field.
+Avoid keying view identity to width or pose. On iOS 18 and later, keep a
+`TextSelection` per draft above the layout. Its indices belong to a particular
+string. Clear or remap them when another editor replaces the underlying text.
+On iOS 17, use a stable native editor. If exact caret restoration is essential
+there, test a UIKit selection adapter with composed characters and marked text.
+
+Keyboard editing and assistive focus can move independently. Bind each to a
+field **and** a document. Let the system keep focus through ordinary resizes.
+When replacing a control is unavoidable, restore focus only if its previous
+target still matters and the user has not moved elsewhere.
 
 ## Scenes, displays, and hinge effects
 

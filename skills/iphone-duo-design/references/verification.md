@@ -37,6 +37,32 @@ For games or custom canvases, add hit-testing after every transform, readable
 HUD text, camera/viewport framing, and input coordinates. Inspect letterboxing
 decisions separately from the layout of native controls.
 
+## Live transition exercise
+
+1. Launch the [editor](../examples/AdaptiveEditor.swift) with a local clip.
+   Select a draft, edit its title, select a word mid-paragraph and pause at
+   a known playback time. Record the document ID and media item identity.
+2. Move from closed to open to partially open and back to closed twice.
+   Check the visible document and selection at each step. Type a marker
+   without retapping the editor. It should replace just the selected word.
+   Repeat with a composing keyboard and check that marked text survives.
+3. Repeat during playback. The same item should advance without returning to
+   the start. Repeat while paused and check that its position stays fixed.
+4. Move VoiceOver to a different control from the insertion point. Verify
+   speech and action after the transition. Then move focus intentionally and
+   check that a later resize respects that choice.
+5. Switch documents and then open a second scene. A selection from the first
+   draft must never index the second document. Check edits and playback in
+   each scene independently.
+
+Use the [Device Hub pose controls](https://developer.apple.com/documentation/xcode/interacting-with-your-app-in-device-hub)
+on a Duo simulator. [Xcode 27.3](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_3-release-notes)
+adds `XCUIDevice.shared.hinge` to UI tests. Check for a non-nil hinge, set
+angles in radians only on a simulator and restore the initial angle afterward.
+Gate the test source when using older Xcode versions. Check the resulting
+window and controls independently of the requested angle. Record size-class
+changes and rotations separately from actual hinge transitions.
+
 ## Accessibility and localization
 
 These checks apply to the app, including its custom controls. They are not
