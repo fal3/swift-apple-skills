@@ -15,11 +15,20 @@ Examples use Xcode 15, Swift 5.9, and iOS/iPadOS 17. The skill calls out newer a
 - [Skill guidance](SKILL.md)
 - [VoiceOver example](examples/example_voiceover.swift)
 - [Dynamic Type example](examples/example_dynamic_type.swift)
+- [Recovery panel](examples/RecoveryPanel.swift) with scrollable actions, a stable heading and focus recovery
 - [Prompt scenarios](examples/prompts.md)
 
 ## Validation
 
-Use Accessibility Inspector as a starting point, then test important flows with the actual assistive technologies on device. Automated checks do not validate reading order, comprehensibility, focus recovery, or task completion.
+Start with Accessibility Inspector. UI tests can check individual actions
+and the order of VoiceOver utterances. Try the entire flow on a device to
+judge whether it makes sense and focus returns where a person expects.
+
+To try the recovery panel, start with `.failed(message:)`. Set the phase to
+`.retrying` when the button fires. Publish a new failure or `.recovered`
+when the operation finishes. Keep that operation in the parent so a resize
+cannot submit it again. Test at the largest size in a narrow window and
+confirm that a second attempt can succeed after the first fails.
 
 ## Official resources
 

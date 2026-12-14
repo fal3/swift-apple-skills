@@ -14,3 +14,4 @@
 - "Implement this screen entirely in UIKit."
 - "Design a platform-neutral color palette with no SwiftUI implementation."
 - "Diagnose a Core Data migration that has no SwiftUI surface."
+- "Audit VoiceOver order and activation in this iOS error screen at the largest Dynamic Type size."

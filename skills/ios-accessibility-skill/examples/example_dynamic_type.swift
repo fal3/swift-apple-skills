@@ -1,10 +1,14 @@
 import SwiftUI
 
 struct DynamicTypeExample: View {
+    @Environment(\.dynamicTypeSize) private var textSize
     @ScaledMetric(relativeTo: .body) private var iconSize = 24.0
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 12) {
+        let layout = textSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 12))
+        layout {
             Image(systemName: "textformat.size")
                 .resizable()
                 .scaledToFit()
