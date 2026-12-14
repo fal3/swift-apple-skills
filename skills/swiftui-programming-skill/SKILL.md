@@ -1,6 +1,6 @@
 ---
 name: swiftui-programming-skill
-description: Use for SwiftUI view composition, state and Observation ownership, navigation, adaptive layout, toolbars, forms, SF Symbols, previews, or SwiftUI-specific performance. Do not use for UIKit/AppKit-only work, general Swift language questions, or dedicated iOS accessibility audits and VoiceOver or Dynamic Type regressions.
+description: Use for building SwiftUI views, forms, editors and toolbars on iPhone, iPad or Mac, including a single interface shared by multiple platforms. Covers state and Observation ownership, navigation, adaptive layout, SF Symbols, previews and SwiftUI performance. Do not use for UIKit/AppKit-only work, general Swift, cross-platform architecture, or dedicated iOS accessibility, VoiceOver or Dynamic Type fixes.
 ---
 
 # SwiftUI Programming Skill

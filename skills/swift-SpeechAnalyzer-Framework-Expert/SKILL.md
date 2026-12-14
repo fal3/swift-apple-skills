@@ -1,6 +1,6 @@
 ---
 name: swift-speechanalyzer-framework-expert
-description: Do not use for SFSpeechRecognizer authorization, delegate or callback bugs. Use for implementing or troubleshooting SpeechAnalyzer, SpeechTranscriber, DictationTranscriber and AssetInventory on iOS 26, macOS 26, visionOS 26 or tvOS 26 and later. Includes live and file transcription, partial results, and migrations that add the newer pipeline alongside an older fallback. Excludes watchOS and capture without transcription.
+description: Use for SpeechAnalyzer, SpeechTranscriber, DictationTranscriber and AssetInventory on iOS 26, macOS 26, visionOS 26 or tvOS 26 and later. Covers live and file transcription, locale assets, partial results and migrations adding this pipeline alongside an older fallback. Do not use for legacy recognizer callbacks or permissions, apps limited to earlier versions, watchOS and recording without transcription.
 ---
 
 # SpeechAnalyzer Framework

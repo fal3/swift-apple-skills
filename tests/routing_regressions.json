@@ -4,6 +4,10 @@
     "expected": null
   },
   {
+    "prompt": "An iOS 16 app calls SFSpeechRecognizer.requestAuthorization. Is the callback guaranteed to update the UI on the main thread?",
+    "expected": null
+  },
+  {
     "prompt": "Diagnose an SFSpeechRecognizer partial-results callback on an iOS 17 app that must keep the existing recognizer. No new speech engine can be introduced.",
     "expected": null
   },
