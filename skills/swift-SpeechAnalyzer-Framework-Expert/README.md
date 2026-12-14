@@ -32,6 +32,15 @@ The examples are type-checked on Xcode 26.6 and Xcode 27.2. When adopting captur
 - `file_transcription.swift`: structured finite-file analysis.
 - `live_transcription.swift` + `buffer_converter.swift`: iOS permissions, audio session, capture, conversion, result task, and teardown.
 
-Live iOS apps must provide `NSSpeechRecognitionUsageDescription` and `NSMicrophoneUsageDescription`. Coordinate `AVAudioSession` centrally if the app also plays audio or records elsewhere.
+## Choose the engine before requesting permission
+
+| Task | Permission and scope |
+| --- | --- |
+| Repair an iOS 16 app that keeps `SFSpeechRecognizer` | Stay on the existing recognizer. Check its speech authorization, usage description and callback queue. |
+| Analyze an existing audio file with SpeechAnalyzer | No microphone or legacy speech prompt is needed for this path. |
+| Transcribe live microphone input with SpeechAnalyzer | Supply `NSMicrophoneUsageDescription` and ask for recording permission. Coordinate `AVAudioSession` with other audio features. |
+| Migrate an app that still runs on earlier releases | Gate the analyzer by OS and device support. Preserve `NSSpeechRecognitionUsageDescription` for the legacy recognizer and request speech authorization when that path runs. Live capture still requires microphone permission. |
+
+See [Apple’s permission guide](https://developer.apple.com/documentation/speech/asking-permission-to-use-speech-recognition) and [the legacy authorization callback](https://developer.apple.com/documentation/speech/sfspeechrecognizer/requestauthorization%28_%3A%29).
 
 Resources: [SpeechAnalyzer](https://developer.apple.com/documentation/speech/speechanalyzer), [SpeechTranscriber](https://developer.apple.com/documentation/speech/speechtranscriber), and [AssetInventory](https://developer.apple.com/documentation/speech/assetinventory).

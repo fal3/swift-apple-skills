@@ -1,11 +1,16 @@
 ---
 name: swift-speechanalyzer-framework-expert
-description: Implement, migrate, debug, and review on-device transcription with Apple SpeechAnalyzer, SpeechTranscriber, DictationTranscriber, AssetInventory, AnalyzerInput, live microphone audio, and audio-file analysis on iOS 26, macOS 26, visionOS 26, and tvOS 26 where supported. Use for SpeechAnalyzer setup, locale assets and reservations, volatile/final results, AttributedString transcripts, audio conversion, permissions, lifecycle, and migration from SFSpeechRecognizer or Whisper-based solutions. Do not invent beta or later-SDK APIs, assume locale/device support, iterate Foundation Progress as an AsyncSequence, or use SpeechAnalyzer on watchOS.
+description: Do not use for SFSpeechRecognizer authorization, delegate or callback bugs. Use for implementing or troubleshooting SpeechAnalyzer, SpeechTranscriber, DictationTranscriber and AssetInventory on iOS 26, macOS 26, visionOS 26 or tvOS 26 and later. Includes live and file transcription, partial results, and migrations that add the newer pipeline alongside an older fallback. Excludes watchOS and capture without transcription.
 ---
 
 # SpeechAnalyzer Framework
 
-Use the API surface in the project’s installed SDK. This guide is compatibility-first for the stable Xcode 26.6 / iOS 26.5 SDK and retains a transcription path for OS 26.
+Identify the engine on the failing path before changing code. A deployment
+minimum below 26 can coexist with a gated SpeechAnalyzer implementation.
+
+- **Legacy only.** Keep an iOS 16 `SFSpeechRecognizer` authorization issue on that API. Check the usage description and authorization status. The [callback](https://developer.apple.com/documentation/speech/sfspeechrecognizer/requestauthorization%28_%3A%29) may arrive off the main queue, so isolate UI updates to the main actor. Stop here unless the task includes adopting the newer engine.
+- **Migration or mixed deployment.** Inspect the OS 26 path and the fallback separately. Preserve the lower-OS flow and test each branch, including a device or locale that cannot use the new transcriber.
+- **Analyzer only.** Check installed SDK declarations and availability. The examples target the stable Xcode 26.6 / iOS 26.5 SDK.
 
 ## Compatibility baseline
 
@@ -69,12 +74,11 @@ Read [examples/error_handling.swift](examples/error_handling.swift) for typed va
 
 ## Live microphone transcription
 
-An iOS host app needs both:
+For live capture, provide `NSMicrophoneUsageDescription` and request recording permission before starting the engine. Check the transcriber and locale first so an unsupported configuration never asks to record.
 
-- `NSSpeechRecognitionUsageDescription`
-- `NSMicrophoneUsageDescription`
+On-device SpeechAnalyzer modules do not require `SFSpeechRecognizer.requestAuthorization`. In a mixed app, keep `NSSpeechRecognitionUsageDescription` and [speech authorization](https://developer.apple.com/documentation/speech/asking-permission-to-use-speech-recognition) for the legacy recognizer. A denied legacy request must not block the on-device path.
 
-Request speech and microphone authorization before starting the engine. Configure and activate the app’s `AVAudioSession` according to the broader audio policy; the sample owns a record-only measurement session and deactivates it on stop. Apps that mix playback, calls, or other recorders need a central session coordinator.
+The sample owns a record-only measurement session and deactivates it on stop. Apps that mix playback, calls, or other recorders need a central session coordinator.
 
 Install the tap only after obtaining a nonoptional analyzer format. Remove the tap, stop the engine, finish input, finalize/cancel the analyzer, await the result task, deactivate the session, and release the owned reservation on every stop/failure path.
 
@@ -108,7 +112,7 @@ Read [examples/file_transcription.swift](examples/file_transcription.swift). Inv
 - Results use `SpeechTranscriber.Result.text` and preserve `AttributedString` when useful.
 - Input finish is followed by analyzer finalization/cancellation.
 - Result work is stored or structured and all errors have an owner.
-- Live capture includes usage descriptions, permission requests, session activation/deactivation, tap removal, and repeated-start protection.
+- Live capture handles microphone denial, session activation/deactivation, tap removal, and repeated-start protection. Check legacy speech authorization separately.
 - Audio conversion handles route/input-format changes and does not access main-actor UI state from the tap.
 
 ## Supporting material

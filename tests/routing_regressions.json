@@ -1,0 +1,34 @@
+[
+  {
+    "prompt": "Find out why the legacy SFSpeechRecognizer authorization callback fails on an iOS 16-only target. Keep the implementation on that API.",
+    "expected": null
+  },
+  {
+    "prompt": "Diagnose an SFSpeechRecognizer partial-results callback on an iOS 17 app that must keep the existing recognizer. No new speech engine can be introduced.",
+    "expected": null
+  },
+  {
+    "prompt": "The app only uses the older recognizer on iOS 26. Fix an SFSpeechRecognizer delegate issue without replacing the engine.",
+    "expected": null
+  },
+  {
+    "prompt": "Migrate an iOS 17 minimum app from SFSpeechRecognizer to SpeechAnalyzer on iOS 26 and keep the old recognizer as the fallback.",
+    "expected": "swift-speechanalyzer-framework-expert"
+  },
+  {
+    "prompt": "Both engines ship in one app. Audit why the iOS 26 path never selects SpeechAnalyzer while the iOS 17 SFSpeechRecognizer fallback works.",
+    "expected": "swift-speechanalyzer-framework-expert"
+  },
+  {
+    "prompt": "After stopping a live iOS 26 transcription, the last three words occasionally disappear. Audit how the app closes input and drains final results.",
+    "expected": "swift-speechanalyzer-framework-expert"
+  },
+  {
+    "prompt": "Build live iOS 26 microphone transcription with permission and audio-session handling.",
+    "expected": "swift-speechanalyzer-framework-expert"
+  },
+  {
+    "prompt": "In a macOS audio player with no speech recognition, fix a speaker pop when changing output sample rate in Core Audio. No transcription is involved.",
+    "expected": null
+  }
+]

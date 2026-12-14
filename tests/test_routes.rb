@@ -22,4 +22,25 @@ raise "Missing negative errors" unless Routes.score(catalog, labels, all_selecte
     # Expected.
   end
 end
+exact = Routes.exact_cases(catalog)
+raise "Exact export leaked answers" unless Routes.export(catalog, exact)["cases"].all? { |row| row.keys.sort == %w[id prompt] }
+answers = exact.transform_values { |row| row.fetch("expected") }
+raise "Correct exact decisions rejected" unless Routes.score_exact(catalog, exact, answers)["exact"] == exact.size
+
+skip = answers.key(nil)
+raise "Missing abstention case" unless skip
+wrong = answers.merge(skip => catalog.keys.first)
+failures = Routes.score_exact(catalog, exact, wrong)["failures"]
+raise "Wrong alternative counted as abstention" unless failures.size == 1 && failures.first["id"] == skip
+raise "All-null predictions accepted" if Routes.score_exact(catalog, exact, answers.transform_values { nil })["failures"].empty?
+
+sample = exact.values.first
+[[], [sample, sample], [{ "prompt" => "missing label" }], [sample.merge("expected" => "missing-skill")]].each do |bad|
+  begin
+    Routes.exact_cases(catalog, bad)
+    raise "Accepted malformed regression cases"
+  rescue ArgumentError
+    # Expected.
+  end
+end
 puts "Routing scorer checks passed."
