@@ -35,7 +35,7 @@ SKILL_FOLDERS = %w[
 
 EXPECTED_FOLDERS = SKILL_FOLDERS.sort.freeze
 
-EXPECTED_PLUGIN_VERSION = "1.5.0"
+EXPECTED_PLUGIN_VERSION = "1.5.1"
 EXPECTED_REPOSITORY_URL = "https://github.com/fal3/swift-apple-skills"
 
 def frontmatter_lines(path, errors)
