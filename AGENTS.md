@@ -22,6 +22,10 @@ This repository is a skills collection focused on Swift and iOS development. Eac
 - `app-intents-widgets` - App Intents, App Shortcuts, WidgetKit, and system-surface integration
 - `iphone-duo-design` - Adaptive iPhone Duo layouts, controls, continuity, scenes, camera, and readiness verification
 - `apple-evaluations` - Apple Evaluations framework datasets, metrics, model judges, tool trajectories, and Swift Testing regression gates for generative AI
+- `storekit-revenuecat` - StoreKit 2, RevenueCat entitlements, purchase delivery and restoration
+- `xcode-build-diagnostics` - Xcode and CI failures, schemes, dependencies, signing and result bundles
+- `app-store-submission` - App Store Connect readiness, reviewer access, declarations and release options
+- `on-device-foundation-models` - Local generation, model availability, guided output and manual fallbacks
 
 ## Working conventions
 

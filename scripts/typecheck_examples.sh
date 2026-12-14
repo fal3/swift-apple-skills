@@ -123,6 +123,14 @@ while IFS= read -r file; do
   fi
 
   case "$relative" in
+    skills/storekit-revenuecat/examples/*)
+      typecheck_file "$file" iphonesimulator arm64-apple-ios15.0-simulator
+      typecheck_file "$file" macosx arm64-apple-macosx12.0
+      ;;
+    skills/on-device-foundation-models/examples/*)
+      typecheck_file "$file" iphonesimulator arm64-apple-ios26.0-simulator
+      typecheck_file "$file" macosx arm64-apple-macosx26.0
+      ;;
     skills/apple-evaluations/examples/*)
       check_evaluations_example "$file"
       ;;

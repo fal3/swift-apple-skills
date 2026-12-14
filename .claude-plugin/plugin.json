@@ -1,6 +1,6 @@
 {
   "name": "ios-swift-skills",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "description": "Reusable Swift and Apple platform skills for coding agents.",
   "author": {
     "name": "fal3",
@@ -23,7 +23,12 @@
     "speech",
     "iphone-duo",
     "evaluations",
-    "generative-ai"
+    "generative-ai",
+    "storekit",
+    "revenuecat",
+    "xcode",
+    "app-store",
+    "foundation-models"
   ],
   "license": "MIT"
 }

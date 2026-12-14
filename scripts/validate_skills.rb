@@ -14,12 +14,15 @@ MAX_SKILL_LINES = 500
 # so `npx skills add fal3/swift-apple-skills --skill <folder>` works.
 SKILL_FOLDERS = %w[
   app-intents-widgets
+  app-store-submission
   apple-evaluations
   cross-platform-app-development-skill
   ios-accessibility-skill
   ios-animation-graphics-skill
   iphone-duo-design
   memory-leak-diagnosis-skill
+  on-device-foundation-models
+  storekit-revenuecat
   swift-SpeechAnalyzer-Framework-Expert
   swift-concurrency-migration
   swift-modern-architecture-skill
@@ -27,11 +30,12 @@ SKILL_FOLDERS = %w[
   swift-unit-testing-skill
   swiftdata-core-data-migrations
   swiftui-programming-skill
+  xcode-build-diagnostics
 ].freeze
 
 EXPECTED_FOLDERS = SKILL_FOLDERS.sort.freeze
 
-EXPECTED_PLUGIN_VERSION = "1.4.1"
+EXPECTED_PLUGIN_VERSION = "1.5.0"
 EXPECTED_REPOSITORY_URL = "https://github.com/fal3/swift-apple-skills"
 
 def frontmatter_lines(path, errors)

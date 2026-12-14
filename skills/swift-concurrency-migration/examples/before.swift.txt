@@ -1,0 +1,9 @@
+@MainActor
+final class SearchResults {
+    private(set) var rows: [String] = []
+
+    nonisolated func refresh(fetch: @Sendable () async throws -> [String]) async throws {
+        let incoming = try await fetch()
+        rows = incoming
+    }
+}

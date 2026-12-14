@@ -107,6 +107,8 @@ For a migration that uses newer concurrency features, check the Swift compiler v
 
 ## Resources
 
+- [Isolation fix and cancellation walkthrough](examples/walkthrough.md)
+
 - [Migration workflow and diagnostic playbook](references/migration-workflow.md)
 - [Testing, cancellation, and legacy bridges](references/testing-and-bridges.md)
 - [Strict-concurrency example](examples/ConcurrencyMigrationExample.swift)

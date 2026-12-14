@@ -1,0 +1,4 @@
+interface:
+  display_name: "Xcode Build Diagnostics"
+  short_description: "Isolate Xcode build and CI failures"
+  default_prompt: "Use $xcode-build-diagnostics to isolate this build failure and verify the smallest fix."

@@ -2,6 +2,16 @@
 
 Reusable guidance for Swift and Apple app development, written for coding agents that can read Markdown. Each skill contains a `SKILL.md`, practical examples or references, and a README. The subject matter is Apple development; the instructions work independently of a particular coding agent.
 
+## Try a Swift 6 migration
+
+[A cancelled search can still finish late](skills/swift-concurrency-migration/examples/walkthrough.md). Follow a real actor-isolation diagnostic from the failing source to the fix. From a checkout on macOS with Xcode 16+ selected, run the demo and its cancellation test.
+
+```bash
+bash scripts/check_concurrency_demo.sh
+```
+
+[Check skill selection](docs/routing.md) separately with positive and negative prompts for every skill.
+
 ## Install
 
 The [skills CLI](https://github.com/vercel-labs/skills#install-a-skill) requires Node.js 22.20 or later. From your project directory, run:
@@ -71,6 +81,10 @@ The repository includes `.codex-plugin/plugin.json` for Codex plugin packaging. 
 | [app-intents-widgets](skills/app-intents-widgets/README.md) | App Intents, App Shortcuts, WidgetKit, and system surfaces |
 | [iphone-duo-design](skills/iphone-duo-design/README.md) | iPhone Duo layouts, folding, vertical bars, continuity, scenes, camera, and readiness reviews |
 | [apple-evaluations](skills/apple-evaluations/README.md) | Generative AI regression testing with Apple's Evaluations framework, datasets, metrics, model judges, and tool trajectories |
+| [storekit-revenuecat](skills/storekit-revenuecat/README.md) | StoreKit 2, RevenueCat entitlements, purchase delivery and restoration |
+| [xcode-build-diagnostics](skills/xcode-build-diagnostics/README.md) | Xcode and CI failures, schemes, dependencies, signing and result bundles |
+| [app-store-submission](skills/app-store-submission/README.md) | App Store Connect readiness, reviewer access, declarations and release options |
+| [on-device-foundation-models](skills/on-device-foundation-models/README.md) | Local generation, model availability, guided output and manual fallbacks |
 
 Each skill declares its own toolchain and deployment requirements. Reading a skill does not require macOS; compiling Apple framework examples and running simulators requires a compatible Apple toolchain.
 
