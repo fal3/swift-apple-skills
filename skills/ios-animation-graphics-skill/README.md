@@ -8,7 +8,7 @@ Use this skill for accessible SwiftUI animation, Canvas drawing, Core Animation 
 - Matched geometry: iOS 14 / macOS 11.
 - PhaseAnimator, KeyframeAnimator, and initial symbol effects: iOS 17 / macOS 14.
 - Selected navigation and UIKit/AppKit animation bridges: iOS 18 / macOS 15.
-- Native Lottie SwiftUI view: Lottie 4.3+. Pin a version and follow its package manifest; Lottie 4.6 requires Xcode 16 / Swift 6.
+- Lottie introduced its SwiftUI view in 4.3.0. The playback example needs **4.3.2 or newer**. Pin a version and follow its package manifest. Lottie 4.6 requires Xcode 16 and Swift 6.
 
 Always state the minimum for the chosen implementation and gate newer alternatives.
 

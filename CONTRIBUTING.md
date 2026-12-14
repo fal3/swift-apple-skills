@@ -22,6 +22,6 @@ This collection provides Swift and Apple development guidance for coding agents.
 
 9. **Issues**: Report bugs or suggest features via GitHub issues.
 
-10. **Validation**: Run `python3 -m unittest discover -s tests -p 'test_*.py'`, `ruby scripts/validate_skills.rb`, and `git diff --check` before submitting. Run `bash scripts/typecheck_examples.sh` when Swift examples change. Apple example checks require the declared Apple toolchain; installer tests run on Python 3.9 or later on macOS, Linux, and Windows.
+10. **Validation**: Run `python3 -m unittest discover -s tests -p 'test_*.py'`, `ruby scripts/validate_skills.rb`, and `git diff --check` before submitting. Run `bash scripts/typecheck_examples.sh` when Swift examples change. For Lottie playback, `bash scripts/check_lottie.sh` downloads the official 4.3.1 and 4.3.2 binaries, verifies their [Swift package checksums](https://github.com/airbnb/lottie-spm/blob/4.3.2/Package.swift), and checks both sides of the minimum version on the iOS 15 simulator target. Apple example checks require the declared Apple toolchain; installer tests run on Python 3.9 or later on macOS, Linux, and Windows.
 
 For a new or changed skill, try its matching and unrelated prompts in an available coding agent. Report which host you tried and whether the skill was discovered and activated. Structural validation alone does not establish host behavior.

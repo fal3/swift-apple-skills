@@ -19,9 +19,14 @@ npx skills add fal3/swift-apple-skills --all -g -y
 # One skill for Claude Code
 npx skills add fal3/swift-apple-skills --skill swiftui-programming-skill -a claude-code
 
+# SpeechAnalyzer and SpeechTranscriber
+npx skills add fal3/swift-apple-skills --skill swift-speechanalyzer-framework-expert
+
 # See what's available
 npx skills add fal3/swift-apple-skills --list
 ```
+
+Older SpeechAnalyzer directory listings may show `speechanalyzer-framework-expert`. Use the full lowercase selector `swift-speechanalyzer-framework-expert` above. The [source folder](skills/swift-SpeechAnalyzer-Framework-Expert/README.md) retains its original spelling.
 
 Update later with `npx skills update`.
 
