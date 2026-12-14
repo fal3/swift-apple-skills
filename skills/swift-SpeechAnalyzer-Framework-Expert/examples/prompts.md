@@ -11,7 +11,7 @@
 - "Choose a locale with supportedLocale(equivalentTo:) and fall back when the device lacks SpeechTranscriber."
 - "Migrate this SFSpeechRecognizer flow to SpeechAnalyzer while preserving a lower-OS path."
 - "Our app supports iOS 17 and newer. Find out why the iOS 26 branch always falls back to the old recognizer."
-- "Review this audio converter for route changes and Swift 6 concurrency safety."
+- "Review this SpeechAnalyzer input converter for route changes and Swift 6 concurrency safety."
 
 ## Should not activate
 

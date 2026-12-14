@@ -31,6 +31,7 @@ The examples are type-checked on Xcode 26.6 and Xcode 27.2. When adopting captur
 - `error_handling.swift`: typed failures and result accumulation.
 - `file_transcription.swift`: structured finite-file analysis.
 - `live_transcription.swift` + `buffer_converter.swift`: iOS permissions, audio session, capture, conversion, result task, and teardown.
+- [Legacy authorization](examples/legacy_authorization.swift) for a migration that keeps the iOS 16 recognizer. This example compiles separately from the OS 26 pipeline.
 
 ## Choose the engine before requesting permission
 
@@ -42,5 +43,12 @@ The examples are type-checked on Xcode 26.6 and Xcode 27.2. When adopting captur
 | Migrate an app that still runs on earlier releases | Gate the analyzer by OS and device support. Preserve `NSSpeechRecognitionUsageDescription` for the legacy recognizer and request speech authorization when that path runs. Live capture still requires microphone permission. |
 
 See [Apple’s permission guide](https://developer.apple.com/documentation/speech/asking-permission-to-use-speech-recognition) and [the legacy authorization callback](https://developer.apple.com/documentation/speech/sfspeechrecognizer/requestauthorization%28_%3A%29).
+
+On the legacy path, keep one `LegacySpeechAuthorization` owner. Call
+`await gate.checkAfterUserAction { status in … }` from a task the screen
+can cancel. Start recognition only for `.authorized`. Explain denial and
+restriction separately. Recheck the status on the next user action after
+a Settings change. Cancelling a screen suppresses its result handler but
+cannot dismiss a system permission sheet that is already visible.
 
 Resources: [SpeechAnalyzer](https://developer.apple.com/documentation/speech/speechanalyzer), [SpeechTranscriber](https://developer.apple.com/documentation/speech/speechtranscriber), and [AssetInventory](https://developer.apple.com/documentation/speech/assetinventory).

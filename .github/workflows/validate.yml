@@ -92,6 +92,9 @@ jobs:
       - name: Reproduce an isolation diagnostic and run the cancellation demo
         run: bash scripts/check_concurrency_demo.sh
 
+      - name: Exercise legacy speech authorization with simulated decisions
+        run: bash scripts/check_legacy_speech.sh
+
       - name: Check the Lottie playback API boundary
         run: bash scripts/check_lottie.sh
 

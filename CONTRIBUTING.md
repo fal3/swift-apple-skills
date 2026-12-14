@@ -26,6 +26,13 @@ This collection provides Swift and Apple development guidance for coding agents.
 
 For a new or changed skill, try its matching and unrelated prompts in an available coding agent. Report which host you tried and whether the skill was discovered and activated. Structural validation alone does not establish host behavior.
 
+## Legacy speech check
+
+Run `bash scripts/check_legacy_speech.sh` on macOS with Xcode 26 or later.
+It supplies simulated authorization decisions to the iOS 16 fallback,
+including a reply from a detached task. It does not show a permission
+prompt, start recognition or access the microphone.
+
 ## SwiftUI behavior checks
 
 Use Xcode 27.2 or later with the matching iOS 27 simulator runtimes. Each

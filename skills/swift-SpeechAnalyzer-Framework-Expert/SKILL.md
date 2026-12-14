@@ -9,7 +9,7 @@ Identify the engine on the failing path before changing code. A deployment
 minimum below 26 can coexist with a gated SpeechAnalyzer implementation.
 
 - **Legacy only.** Keep an iOS 16 `SFSpeechRecognizer` authorization issue on that API. Check the usage description and authorization status. The [callback](https://developer.apple.com/documentation/speech/sfspeechrecognizer/requestauthorization%28_%3A%29) may arrive off the main queue, so isolate UI updates to the main actor. Stop here unless the task includes adopting the newer engine.
-- **Migration or mixed deployment.** Inspect the OS 26 path and the fallback separately. Preserve the lower-OS flow and test each branch, including a device or locale that cannot use the new transcriber.
+- **Migration or mixed deployment.** Inspect the OS 26 path and the fallback separately. Preserve the lower-OS flow and test each branch, including a device or locale that cannot use the new transcriber. The [iOS 16 fallback](examples/legacy_authorization.swift) shares one prompt across callers and discards UI updates for cancelled callers.
 - **Analyzer only.** Check installed SDK declarations and availability. The examples target the stable Xcode 26.6 / iOS 26.5 SDK.
 
 ## Compatibility baseline
