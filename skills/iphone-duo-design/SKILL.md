@@ -43,7 +43,8 @@ Review approval, or call an untested app fully ready.
 
 For a narrow task, load only its references. The [adaptive editor example](examples/AdaptiveEditor.swift)
 keeps the selected document, text range and optional reference player above
-adaptive content. It uses the system split view and needs no hinge observation.
+adaptive content. It keeps one navigation stack and switches the editor and
+reference clip between vertical and horizontal arrangements with `AnyLayout`.
 
 ## Work in this order
 

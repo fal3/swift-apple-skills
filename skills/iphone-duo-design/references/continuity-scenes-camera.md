@@ -18,9 +18,18 @@ Engineering recommendations:
   Reconfiguration should be cancelable and idempotent where the operation permits.
 
 The [editor example](../examples/AdaptiveEditor.swift) gives each scene one
-notebook, one selected draft ID and one optional reference player. The split
-view adapts in place. A repeated task with the same clip URL leaves the current
+notebook, a navigation path of draft IDs and one optional reference player.
+The editor stays in the same navigation destination. A repeated task with
+the same clip URL leaves the current
 item and playback position alone. Changing the clip pauses the old player.
+
+Choose the layout around what needs to stay alive. For a document library,
+start with a system split view. If collapsing a column detaches the active
+editor and loses keyboard focus, keep it in one stable destination. Here
+[`AnyLayout`](https://developer.apple.com/documentation/swiftui/anylayout)
+moves the reference clip beside or below the field without replacing the
+field. The example's 680-point breakpoint is a content budget for two panes.
+Measure your own controls and stack them at accessibility sizes.
 
 Use a stable document ID when a change of document should reset a field.
 Avoid keying view identity to width or pose. On iOS 18 and later, keep a

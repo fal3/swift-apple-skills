@@ -44,6 +44,6 @@ notebook. Closing the app discards its in-memory state.
 
 With Xcode 16 and iOS 18 or later, the example binds each draft's
 [text selection](https://developer.apple.com/documentation/swiftui/textselection)
-above the split view. The iOS 17 path keeps edits and navigation while the
+above the destination. The iOS 17 path keeps edits and navigation while the
 system manages the caret. Follow the [live transition exercise](references/verification.md)
 to record the behavior on a specific runtime.

@@ -30,12 +30,12 @@ final class DuoNotebook {
         DuoDraft(title: "Trip notes", text: "Keep these edits while resizing."),
         DuoDraft(title: "Shopping", text: "Coffee, apples")
     ]
-    var selectedID: UUID?
+    var path: [UUID] = []
     private(set) var player: AVPlayer?
     private var clip: URL?
 
     var selectedDraft: DuoDraft? {
-        drafts.first { $0.id == selectedID }
+        drafts.first { $0.id == path.last }
     }
 
     // The reference clip belongs to the whole notebook. A scene can appear
@@ -86,7 +86,7 @@ struct AdaptiveEditor: View {
 }
 
 #if compiler(>=6.0)
-// Keep the caret or range above the split view. Each selection belongs to
+// Keep the caret or range above the destination. Each selection belongs to
 // its own text. Discard it when replacing that text from another source.
 @available(iOS 18.0, macOS 15.0, *)
 @MainActor
@@ -114,47 +114,57 @@ private struct NotebookLayout<Input: View>: View {
     @ViewBuilder let input: (DuoDraft) -> Input
     @FocusState private var keyboard: Field?
     @AccessibilityFocusState private var assistiveFocus: Field?
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        NavigationSplitView {
-            List(selection: $notebook.selectedID) {
-                ForEach(notebook.drafts) { draft in
-                    NavigationLink(draft.title, value: draft.id)
-                }
+        NavigationStack(path: $notebook.path) {
+            List(notebook.drafts) { draft in
+                NavigationLink(draft.title, value: draft.id)
             }
             .navigationTitle("Drafts")
-        } detail: {
-            if let draft = notebook.selectedDraft {
-                detail(for: draft)
-                    .id(draft.id) // Only switching documents changes identity.
-            } else {
-                Text("Choose a draft")
-                    .foregroundStyle(.secondary)
+            .navigationDestination(for: UUID.self) { id in
+                if let draft = notebook.drafts.first(where: { $0.id == id }) {
+                    detail(for: draft)
+                        .id(id) // Only switching documents changes identity.
+                }
             }
         }
     }
 
     private func detail(for draft: DuoDraft) -> some View {
         @Bindable var draft = draft
-        return Form {
-            Section("Title") {
-                TextField("Title", text: $draft.title, axis: .vertical)
-                    .focused($keyboard, equals: .title(draft.id))
-                    .accessibilityFocused($assistiveFocus, equals: .title(draft.id))
-                    .accessibilityIdentifier("editor.title")
-            }
-            Section("Draft") {
-                input(draft)
-                    .lineLimit(5...)
-                    .focused($keyboard, equals: .text(draft.id))
-                    .accessibilityFocused($assistiveFocus, equals: .text(draft.id))
-                    .accessibilityIdentifier("editor.text")
-            }
-            if let player = notebook.player {
-                Section("Reference clip") {
-                    VideoPlayer(player: player)
-                        .aspectRatio(16.0 / 9.0, contentMode: .fit)
+        return GeometryReader { container in
+            // Both panes need room for text and controls. Only change the
+            // layout algorithm, so a live editor never moves to a new parent.
+            let sideBySide = container.size.width >= 680 && !typeSize.isAccessibilitySize
+            let layout = sideBySide
+                ? AnyLayout(HStackLayout(alignment: .top, spacing: 20))
+                : AnyLayout(VStackLayout(alignment: .leading, spacing: 20))
+            ScrollView {
+                layout {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("Title").font(.headline).accessibilityHidden(true)
+                        TextField("Title", text: $draft.title, axis: .vertical)
+                            .focused($keyboard, equals: .title(draft.id))
+                            .accessibilityFocused($assistiveFocus, equals: .title(draft.id))
+                            .accessibilityIdentifier("editor.title")
+                        Text("Draft").font(.headline).accessibilityHidden(true)
+                        input(draft)
+                            .lineLimit(5...)
+                            .focused($keyboard, equals: .text(draft.id))
+                            .accessibilityFocused($assistiveFocus, equals: .text(draft.id))
+                            .accessibilityIdentifier("editor.text")
+                    }
+                    .textFieldStyle(.roundedBorder)
+                    .frame(maxWidth: .infinity)
+                    if let player = notebook.player {
+                        VideoPlayer(player: player)
+                            .aspectRatio(16.0 / 9.0, contentMode: .fit)
+                            .frame(maxWidth: .infinity)
+                            .accessibilityIdentifier("editor.reference")
+                    }
                 }
+                .padding()
             }
         }
         .navigationTitle(draft.title)

@@ -48,33 +48,27 @@ private struct EditorFixture: View {
     @State private var clip: URL?
     @State private var pausedItem: AVPlayerItem?
     @State private var expanded = false
-    @State private var checks = 0
+    @State private var editorWidth = 0
     @State private var error: String?
     private let resize = CommandLine.arguments.contains("--resize")
 
     var body: some View {
         VStack {
-            HStack {
-                if resize {
-                    Button(expanded ? "Collapse" : "Expand") { expanded.toggle() }
-                        .accessibilityIdentifier("fixture.resize")
-                }
-                Button("Check media") { checks += 1 }
-                    .accessibilityIdentifier("fixture.check")
-            }
             if let error {
                 Text(error)
             } else if let clip {
                 Text(status)
                     .accessibilityIdentifier("fixture.playback")
-                let editor = AdaptiveEditor(initialNotebook: notebook, localClip: clip)
-                if resize {
-                    editor
-                        .frame(maxWidth: expanded ? .infinity : 360)
-                        .environment(\.horizontalSizeClass, expanded ? .regular : .compact)
-                } else {
-                    editor
-                }
+                AdaptiveEditor(initialNotebook: notebook, localClip: clip)
+                    .onGeometryChange(for: Int.self) { Int($0.size.width.rounded()) } action: {
+                        editorWidth = $0
+                    }
+                    .frame(maxWidth: resize && !expanded ? 300 : .infinity)
+                    .onChange(of: notebook.selectedDraft?.text) { old, new in
+                        // Trigger a resize without touching any other control.
+                        // A focus loss must be observable at the next keystroke.
+                        if resize, old != nil, new != nil { expanded.toggle() }
+                    }
             }
         }
         .task {
@@ -100,8 +94,8 @@ private struct EditorFixture: View {
         guard let player = notebook.player, let pausedItem,
               player.currentItem === pausedItem, player.rate == 0,
               abs(player.currentTime().seconds - 3) < 0.1 else { return "Playback reset" }
-        let mode = resize ? (expanded ? "expanded" : "compact") : "system"
-        return "Paused at 3 · \(mode) · \(notebook.selectedDraft == nil ? "list" : "draft") · \(checks)"
+        let layout = editorWidth >= 680 ? "two panes" : editorWidth > 300 ? "outer" : "narrow"
+        return "Paused at 3 · \(layout) · \(notebook.selectedDraft == nil ? "list" : "draft")"
     }
 
     private enum FixtureError: Error { case noPlayer, seekFailed, bufferFailed }

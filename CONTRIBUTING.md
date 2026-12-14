@@ -39,7 +39,7 @@ bash scripts/check_apple_flows.sh ipad
 ```
 
 The Duo check uses simulated hinge changes when available in Xcode 27.3
-and rotation on older toolchains. The iPad checks switch between compact
-and expanded layouts, activate Retry twice at the largest text size and
-inspect VoiceOver reading order. Keep physical checks in the
+and measured width changes on the outer display on older toolchains.
+The iPad checks switch between one and two panes, activate Retry twice at
+the largest text size and inspect VoiceOver reading order. Keep physical checks in the
 [Duo verification matrix](skills/iphone-duo-design/references/verification.md).

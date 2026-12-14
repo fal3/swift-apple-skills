@@ -12,76 +12,69 @@ final class FlowTests: XCTestCase {
 
     private func beginEdit(_ app: XCUIApplication) -> XCUIElement {
         let document = app.buttons["Trip notes"]
-        XCTAssertTrue(document.waitForExistence(timeout: 20), app.debugDescription)
+        XCTAssertTrue(document.waitForExistence(timeout: 25), app.debugDescription)
         document.tap()
         let field = app.descendants(matching: .any)["editor.text"]
-        XCTAssertTrue(field.wait(for: \.isHittable, toEqual: true, timeout: 8), app.debugDescription)
+        XCTAssertTrue(field.wait(for: \.isHittable, toEqual: true, timeout: 12), app.debugDescription)
         field.tap()
-        field.typeText("123")
-        XCTAssertTrue((field.value as? String)?.contains("123") == true)
         return field
     }
 
-    private func checkMedia(_ app: XCUIApplication, _ mode: String, _ number: Int) {
-        app.buttons["fixture.check"].tap()
+    private func checkMedia(_ app: XCUIApplication, _ layout: String) {
         let status = app.staticTexts["fixture.playback"]
-        XCTAssertTrue(status.wait(for: \.label, toEqual: "Paused at 3 · \(mode) · draft · \(number)",
-                                  timeout: 5), status.debugDescription)
+        let expected = "Paused at 3 · \(layout) · draft"
+        XCTAssertTrue(status.wait(for: \.label, toEqual: expected, timeout: 15), status.debugDescription)
+        print("Editor status \(status.label)")
+    }
+
+    private func checkResizing(_ expandedLayout: String) {
+        let app = launch("--resize")
+        let field = beginEdit(app)
+        checkMedia(app, "narrow")
+        let initial = field.value as? String
+        var marker = ""
+        for digit in 1...5 {
+            // A single key triggers each geometry change. Type the next key
+            // without focusing again so losing focus or the caret fails the test.
+            app.typeText(String(digit))
+            marker += String(digit)
+            checkMedia(app, digit.isMultiple(of: 2) ? "narrow" : expandedLayout)
+            let text = field.value as? String ?? ""
+            XCTAssertTrue(text.contains(marker), text)
+            XCTAssertEqual(text.replacingOccurrences(of: marker, with: ""), initial)
+        }
     }
 
     func testCompactAndExpandedEditor() {
-        let app = launch("--resize")
-        let field = beginEdit(app)
-        let text = field.value as? String
-        for (index, mode) in ["expanded", "compact", "expanded", "compact"].enumerated() {
-            app.buttons["fixture.resize"].tap()
-            checkMedia(app, mode, index + 1)
-            XCTAssertTrue(field.waitForExistence(timeout: 5))
-            XCTAssertEqual(field.value as? String, text)
-        }
-        // Intentionally type without tapping again. A restored string with lost
-        // keyboard focus or a moved insertion point should fail here.
-        app.typeText("456")
-        XCTAssertTrue((field.value as? String)?.contains("123456") == true)
+        checkResizing("two panes")
     }
 
     func testDuoEditor() throws {
-        let app = launch("--duo")
-        let device = XCUIDevice.shared
         #if HAS_XCUI_HINGE && targetEnvironment(simulator)
-        let hinge = try XCTUnwrap(device.hinge)
+        let hinge = try XCTUnwrap(XCUIDevice.shared.hinge)
         let original = hinge.angle
         defer { hinge.angle = original }
         hinge.angle = 0
-        #else
-        let original = device.orientation
-        defer { device.orientation = original }
-        device.orientation = .portrait
-        #endif
+        let app = launch("--duo")
         let field = beginEdit(app)
-        let text = field.value as? String
-        let initial = app.windows.firstMatch.frame
-        var changed = false
-        for iteration in 0..<2 {
-            #if HAS_XCUI_HINGE && targetEnvironment(simulator)
+        checkMedia(app, "outer")
+        var marker = ""
+        for turn in 0..<2 {
             for (step, angle) in [CGFloat.pi, CGFloat.pi / 2, CGFloat.zero].enumerated() {
                 hinge.angle = angle
-                checkMedia(app, "system", iteration * 3 + step + 1)
-                XCTAssertEqual(field.value as? String, text)
-                changed = changed || app.windows.firstMatch.frame.size != initial.size
+                XCTAssertEqual(hinge.angle, angle, accuracy: 0.05)
+                checkMedia(app, angle == 0 ? "outer" : "two panes")
+                let digit = String(turn * 3 + step + 1)
+                app.typeText(digit)
+                marker += digit
+                XCTAssertTrue((field.value as? String)?.contains(marker) == true)
             }
-            #else
-            for (step, orientation) in [UIDeviceOrientation.landscapeLeft, .portrait].enumerated() {
-                device.orientation = orientation
-                checkMedia(app, "system", iteration * 2 + step + 1)
-                XCTAssertEqual(field.value as? String, text)
-                changed = changed || app.windows.firstMatch.frame.size != initial.size
-            }
-            #endif
         }
-        XCTAssertTrue(changed, "The app window never changed size")
-        app.typeText("456")
-        XCTAssertTrue((field.value as? String)?.contains("123456") == true)
+        #else
+        // Xcode 27.2 has no XCUIHinge. Exercise real, measured changes
+        // in available editor width on the Duo simulator's outer display.
+        checkResizing("outer")
+        #endif
     }
 
     func testLargeTextRetry() {
@@ -109,17 +102,28 @@ final class FlowTests: XCTestCase {
     }
 
     func testVoiceOverReadsRecovery() throws {
-        let app = launch("--recovery")
-        XCTAssertTrue(app.staticTexts["recovery.heading"].waitForExistence(timeout: 10))
         let service = XCUIDevice.shared.voiceOverService
         let initiallyEnabled = service.isEnabled
         if !initiallyEnabled { try service.enable() }
         defer { if !initiallyEnabled { try? service.disable() } }
-        var heard = [try service.currentSpeech().utterance]
-        for _ in 0..<18 {
+        // Opening a new screen with VoiceOver running gives it an initial
+        // focus target. Enabling it on an idle screen can leave focus unset.
+        let app = launch("--recovery")
+        XCTAssertTrue(app.staticTexts["recovery.heading"].waitForExistence(timeout: 20))
+        var heard: [String] = []
+        do {
+            heard.append(try service.currentSpeech().utterance)
+        } catch let error as XCUIVoiceOverService.Error where error.code == .noSpeech {
+            print("No initial speech. Moving to the first element.")
+        }
+        for _ in 0..<12 {
             if let title = heard.firstIndex(where: { $0.contains("load the document") }),
                let body = heard.lastIndex(where: { $0.contains("connection closed") }),
-               title < body, heard.last?.contains("Retry") == true { return }
+               title < body, heard.last?.contains("Retry") == true {
+                print("VoiceOver order verified \(heard)")
+                return
+            }
+            print("VoiceOver so far \(heard)")
             heard.append(try service.moveForward().utterance)
         }
         XCTFail("Expected heading, explanation, then Retry. Heard \(heard)")

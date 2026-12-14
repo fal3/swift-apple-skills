@@ -48,7 +48,7 @@ if [[ "$1" == duo ]]; then
     flags="$flags HAS_XCUI_HINGE"
     echo "Running simulated hinge changes"
   else
-    echo "Running rotations only. Hinge control needs Xcode 27.3 or later."
+    echo "Running editor width changes on the outer display. Hinge control needs Xcode 27.3 or later."
   fi
 fi
 xcodebuild test -project "$root/tests/AppleFlows/AppleFlows.xcodeproj" \
