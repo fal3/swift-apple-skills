@@ -1,7 +1,7 @@
 import Lottie
 import SwiftUI
 
-// Requires Lottie 4.3 or newer. The host target must include
+// Requires Lottie 4.3.2 or newer for the playback modes below. The host target must include
 // celebration.json (or celebration.lottie) in the intended bundle.
 struct CelebrationAnimationView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion

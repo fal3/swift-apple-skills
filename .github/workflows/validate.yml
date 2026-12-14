@@ -81,3 +81,6 @@ jobs:
 
       - name: Type-check Swift examples
         run: bash scripts/typecheck_examples.sh
+
+      - name: Check the Lottie playback API boundary
+        run: bash scripts/check_lottie.sh

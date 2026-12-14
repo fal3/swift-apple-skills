@@ -13,7 +13,7 @@ Choose the simplest rendering system that expresses the motion, then make access
 - `matchedGeometryEffect` requires iOS 14 / macOS 11.
 - `PhaseAnimator`, `KeyframeAnimator`, and the first symbol-effect APIs require iOS 17 / macOS 14.
 - Zoom navigation transitions and SwiftUI animation bridging into UIKit/AppKit require iOS 18 / macOS 15 where documented.
-- Lottie’s native SwiftUI `LottieView` was introduced in Lottie 4.3. Pin a tested package version and obey that release’s Xcode, Swift, and deployment requirements; Lottie 4.6 requires Xcode 16 / Swift 6.
+- Lottie introduced `LottieView` in 4.3.0. The `.paused` and `.playing` example requires **4.3.2+**. Check the pinned package’s deployment and toolchain requirements. Lottie 4.6 requires Xcode 16 and Swift 6.
 - Gate newer APIs with `#available` and provide a meaningful lower-target result. Treat 27-cycle APIs as unavailable unless the project actually builds with that SDK.
 
 State the exact minimum that the proposed implementation needs; do not assign one minimum to every animation technique.
@@ -88,11 +88,11 @@ Read [examples/example_gradient_border.swift](examples/example_gradient_border.s
 
 ## Lottie
 
-Use Lottie’s native SwiftUI `LottieView` on Lottie 4.3+; do not create local types named `LottieView` or `LottieAnimationView`. Those names collide with library types and can make state declarations recursively refer to the wrong type.
+Use Lottie’s native SwiftUI `LottieView`. Avoid creating local types named `LottieView` or `LottieAnimationView`. Those names collide with library types and can make state declarations recursively refer to the wrong type.
 
 Keep playback declarative with `LottiePlaybackMode`. For Reduce Motion, show a meaningful static progress frame or an asset-authored reduced-motion marker rather than autoplaying. Verify the animation asset exists in the intended bundle and test VoiceOver focus while it plays.
 
-Read [examples/example_lottie_animation.swift](examples/example_lottie_animation.swift) after adding a compatible Lottie package. The example intentionally has an external dependency and is not part of dependency-free compiler validation.
+Read [examples/example_lottie_animation.swift](examples/example_lottie_animation.swift) after adding Lottie 4.3.2 or newer. If `.paused` is missing, check the resolved package version before changing the view.
 
 ## Accessibility
 
