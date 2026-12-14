@@ -5,8 +5,15 @@ import SwiftUI
 struct FlowApp: App {
     var body: some Scene {
         WindowGroup {
-            if CommandLine.arguments.contains("--recovery") {
-                RecoveryFixture()
+            if CommandLine.arguments.contains("--probe") {
+                VStack {
+                    Text("VoiceOver probe")
+                    Button("Next control") {}
+                }
+            } else if CommandLine.arguments.contains("--recovery") {
+                RecoveryFixture(largeText: true)
+            } else if CommandLine.arguments.contains("--accessibility") {
+                RecoveryFixture(largeText: false)
             } else {
                 EditorFixture()
             }
@@ -15,6 +22,7 @@ struct FlowApp: App {
 }
 
 private struct RecoveryFixture: View {
+    let largeText: Bool
     static let message = "The connection closed before your document finished loading. " +
         "Your saved changes are still on this device. Check your connection and try again."
     @State private var phase = RecoveryPanel.Phase.failed(message: message)
@@ -27,7 +35,7 @@ private struct RecoveryFixture: View {
                 phase = .retrying
                 attempts += 1
             }
-            .dynamicTypeSize(.accessibility5)
+            .dynamicTypeSize(largeText ? .accessibility5 : .large)
             .frame(maxWidth: 340, maxHeight: 390)
             Text("Attempts: \(attempts)")
                 .accessibilityIdentifier("fixture.attempts")

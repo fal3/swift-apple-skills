@@ -26,6 +26,7 @@ jobs:
           ruby tests/test_routes.rb
           python3 -m unittest discover -s tests -p 'test_build_summary.py'
           python3 -m unittest discover -s tests -p 'test_route_local.py'
+          python3 -m unittest discover -s tests -p 'test_apple_flows.py'
 
       - name: Check whitespace
         run: |

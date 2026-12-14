@@ -101,11 +101,59 @@ final class FlowTests: XCTestCase {
         XCTAssertFalse(retry.exists)
     }
 
+    func testRecoveryAccessibility() throws {
+        let app = launch("--accessibility")
+        let heading = app.staticTexts["recovery.heading"]
+        let explanation = app.staticTexts["recovery.explanation"]
+        let retry = app.buttons["recovery.retry"]
+        XCTAssertTrue(heading.waitForExistence(timeout: 10))
+        let identifiers = app.descendants(matching: .any).allElementsBoundByIndex
+            .map(\.identifier).filter { $0.hasPrefix("recovery.") }
+        XCTAssertEqual(identifiers, ["recovery.heading", "recovery.explanation", "recovery.retry"])
+        XCTAssertEqual(heading.label, "Couldn’t load the document")
+        XCTAssertTrue(explanation.label.hasPrefix("The connection closed"))
+        XCTAssertTrue(explanation.label.hasSuffix("try again."))
+        XCTAssertEqual(retry.label, "Retry")
+        XCTAssertTrue(retry.isEnabled && retry.isHittable)
+        XCTAssertLessThanOrEqual(heading.frame.maxY, explanation.frame.minY)
+        XCTAssertLessThanOrEqual(explanation.frame.maxY, retry.frame.minY)
+        try app.performAccessibilityAudit(for: [.hitRegion, .sufficientElementDescription, .textClipped])
+    }
+
+    // Measure service availability on two standard controls, independently
+    // of the example. A missing or incorrect utterance in the panel fails.
+    private func probeVoiceOver(_ service: XCUIVoiceOverService) throws {
+        let probe = launch("--probe")
+        XCTAssertTrue(probe.staticTexts["VoiceOver probe"].waitForExistence(timeout: 20))
+        var speech: String
+        do {
+            speech = try service.currentSpeech().utterance
+        } catch let error as XCUIVoiceOverService.Error where error.code == .noSpeech {
+            do {
+                speech = try service.moveForward().utterance
+            } catch {
+                #if HOSTED_VOICEOVER_PROBE
+                let failure = error as NSError
+                if failure.domain == "AXVoiceOverAutomationErrorDomain", failure.code == 3 {
+                    throw XCTSkip("No speech on native controls and VoiceOver navigation unavailable: \(failure)")
+                }
+                #endif
+                throw error
+            }
+        }
+        for _ in 0..<6 {
+            if speech.contains("VoiceOver probe") || speech.contains("Next control") { return }
+            speech = try service.moveForward().utterance
+        }
+        XCTFail("VoiceOver did not find the native controls")
+    }
+
     func testVoiceOverReadsRecovery() throws {
         let service = XCUIDevice.shared.voiceOverService
         let initiallyEnabled = service.isEnabled
         if !initiallyEnabled { try service.enable() }
-        defer { if !initiallyEnabled { try? service.disable() } }
+        defer { if !initiallyEnabled { XCTAssertNoThrow(try service.disable()) } }
+        try probeVoiceOver(service)
         // Opening a new screen with VoiceOver running gives it an initial
         // focus target. Enabling it on an idle screen can leave focus unset.
         let app = launch("--recovery")

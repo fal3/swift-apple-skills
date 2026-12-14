@@ -36,10 +36,17 @@ a short silent clip locally and makes no recordings.
 ```bash
 bash scripts/check_apple_flows.sh duo
 bash scripts/check_apple_flows.sh ipad
+bash scripts/check_apple_flows.sh voiceover
 ```
 
 The Duo check uses simulated hinge changes when available in Xcode 27.3
 and measured width changes on the outer display on older toolchains.
 The iPad checks switch between one and two panes, activate Retry twice at
-the largest text size and inspect VoiceOver reading order. Keep physical checks in the
+the largest text size and audit the labels, hit regions and text clipping.
+The separate `voiceover` command runs only the spoken-order test and requires
+the service to work. Local `ipad` runs require it too. On GitHub with Xcode
+27.2 the iPad job reports a skip if the service both returns no speech and
+rejects navigation on unrelated native controls. Speech failures on the
+recovery panel always fail the test. An accessibility audit cannot prove
+spoken order. Keep physical checks in the
 [Duo verification matrix](skills/iphone-duo-design/references/verification.md).
