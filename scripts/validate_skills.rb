@@ -5,6 +5,7 @@ require "json"
 require "pathname"
 require "uri"
 require "yaml"
+require_relative "description_boundaries"
 
 ROOT = Pathname.new(__dir__).parent.expand_path
 SKILLS_ROOT = ROOT.join("skills")
@@ -148,9 +149,8 @@ skill_roots.each do |skill_root|
   if description.to_s.empty?
     errors << "skills/#{folder} has an empty description"
   else
-    errors << "skills/#{folder} description must state when to use it" unless description.match?(/\buse (?:when|for|to)\b/i)
-    negative_boundary = description.match?(/\bdo not (?:use|activate|enable|invent)\b|not for|use .+ instead|instead,? use|avoid (?:using|activating)/i)
-    errors << "skills/#{folder} description must state when not to use it" unless negative_boundary
+    errors << "skills/#{folder} description must state when to use it" unless DescriptionBoundaries.inclusion?(description)
+    errors << "skills/#{folder} description must state when not to use it" unless DescriptionBoundaries.exclusion?(description)
     errors << "skills/#{folder} description exceeds 1,024 characters" if description.length > 1_024
   end
 

@@ -1,6 +1,21 @@
 # frozen_string_literal: true
 
 require_relative "../scripts/check_routes"
+require_relative "../scripts/description_boundaries"
+
+{
+  "Use only for transcription. Skip recording alone." => [true, true],
+  "Use when building forms. Exclude architecture reviews." => [true, true],
+  "Build interfaces. Use for layouts. Do not use for audio." => [true, true],
+  "Do not use for older speech engines." => [false, true],
+  "Skip file processing." => [false, true],
+  "Use to build a skip button." => [true, false],
+  "Use for playback. Skip." => [true, false],
+  "A useful editor." => [false, false]
+}.each do |description, expected|
+  flags = [DescriptionBoundaries.inclusion?(description), DescriptionBoundaries.exclusion?(description)]
+  raise "Incorrect trigger boundaries for #{description}" unless flags == expected
+end
 
 catalog, labels = Routes.suite
 raise "Export leaked labels" unless Routes.export(catalog, labels)["cases"].all? { |row| row.keys.sort == %w[id prompt] }
