@@ -24,6 +24,10 @@ Read [AGENTS.md](AGENTS.md) for the shared repository rules before making change
 - `app-intents-widgets`
 - `iphone-duo-design`
 - `apple-evaluations`
+- `storekit-revenuecat`
+- `xcode-build-diagnostics`
+- `app-store-submission`
+- `on-device-foundation-models`
 
 ## Editing Standards
 

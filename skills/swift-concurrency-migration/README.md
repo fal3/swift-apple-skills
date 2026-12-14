@@ -2,6 +2,8 @@
 
 Use this skill to move an Apple-platform target or Swift package toward Swift 6 strict concurrency without hiding data races or changing every target at once.
 
+[Run the Swift 6 demo](examples/walkthrough.md) to reproduce an isolation failure and verify that a cancelled search cannot overwrite newer results.
+
 ## Coverage
 
 - Effective toolchain, language-mode, deployment-target, and build-setting discovery

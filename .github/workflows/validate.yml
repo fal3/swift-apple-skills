@@ -19,7 +19,12 @@ jobs:
         uses: actions/checkout@v7.0.1
 
       - name: Validate skill packages
-        run: ruby scripts/validate_skills.rb
+        run: |
+          ruby scripts/validate_skills.rb
+          ruby scripts/check_routes.rb
+          ruby tests/test_routes.rb
+          python3 -m unittest discover -s tests -p 'test_build_summary.py'
+          python3 -m unittest discover -s tests -p 'test_route_local.py'
 
       - name: Check whitespace
         run: |
@@ -81,6 +86,9 @@ jobs:
 
       - name: Type-check Swift examples
         run: bash scripts/typecheck_examples.sh
+
+      - name: Reproduce an isolation diagnostic and run the cancellation demo
+        run: bash scripts/check_concurrency_demo.sh
 
       - name: Check the Lottie playback API boundary
         run: bash scripts/check_lottie.sh

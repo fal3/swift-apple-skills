@@ -1,0 +1,4 @@
+interface:
+  display_name: "StoreKit and RevenueCat"
+  short_description: "Trace subscription access and restore flows"
+  default_prompt: "Use $storekit-revenuecat to trace purchase or restore evidence and verify entitlement state."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "On-Device Foundation Models"
+  short_description: "Build local AI with Apple Foundation Models"
+  default_prompt: "Use $on-device-foundation-models to design and test an on-device feature with a fallback."

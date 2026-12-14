@@ -1,6 +1,6 @@
 ---
 name: swift-unit-testing-skill
-description: "Design, write, migrate, and review Swift unit and integration tests using Swift Testing by default, with XCTest retained for UI automation, performance metrics, Objective-C interoperability, and legacy suites. Use for @Test, #expect, #require, parameterized tests, async tests, dependency injection, mocks/fakes, test plans, XCTest, XCUITest, TDD, flaky tests, and test architecture. Do not use UI-test polling or XCTest subclasses for ordinary new Swift unit tests, and do not introduce third-party snapshot frameworks unless the user requests one."
+description: "Use for Swift unit or integration test design, Swift Testing, @Test, #expect, #require, async or parameterized tests, test doubles, TDD, flaky tests, test plans, and XCTest or XCUITest automation. Prefer Swift Testing for new unit tests when supported. Keep XCTest where required for UI, performance or interoperability. Do not use for configuring third-party snapshot libraries or choosing an unspecified dependency. Those require the framework-specific setup guide."
 ---
 
 # Swift Unit Testing

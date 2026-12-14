@@ -1,6 +1,6 @@
 {
   "name": "ios-swift-skills",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "description": "Reusable Swift and Apple platform skills for coding agents.",
   "author": {
     "name": "fal3",
@@ -23,13 +23,18 @@
     "speech",
     "iphone-duo",
     "evaluations",
-    "generative-ai"
+    "generative-ai",
+    "storekit",
+    "revenuecat",
+    "xcode",
+    "app-store",
+    "foundation-models"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Swift & iOS Skills",
     "shortDescription": "Practical Swift and Apple platform guidance",
-    "longDescription": "Build, migrate, test, profile, and debug Apple platform apps with focused guidance for SwiftUI, concurrency, persistence, accessibility, speech, App Intents, widgets, iPhone Duo design, and generative AI evaluations.",
+    "longDescription": "Build, test, profile and ship Swift apps with guidance for SwiftUI, concurrency, persistence, accessibility, speech, App Intents, widgets, iPhone Duo, StoreKit, RevenueCat, Xcode diagnostics, App Review, on-device Foundation Models and AI evaluations.",
     "developerName": "fal3",
     "category": "Developer Tools",
     "capabilities": [

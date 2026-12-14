@@ -39,6 +39,10 @@ skills/<skill-name>/
 12. **app-intents-widgets** - App Intents, App Shortcuts, WidgetKit, and system surfaces
 13. **iphone-duo-design** - Adaptive iPhone Duo design, state continuity, scenes, camera, and readiness verification
 14. **apple-evaluations** - Apple Evaluations framework datasets, metrics, model judges, tool trajectories, and Swift Testing regression gates for generative AI
+15. **storekit-revenuecat** - StoreKit 2, RevenueCat entitlements, purchase delivery and restoration
+16. **xcode-build-diagnostics** - Xcode and CI failures, schemes, dependencies, signing and result bundles
+17. **app-store-submission** - App Store Connect readiness, reviewer access, declarations and release options
+18. **on-device-foundation-models** - Local generation, model availability, guided output and manual fallbacks
 
 ## Working with Skills
 
