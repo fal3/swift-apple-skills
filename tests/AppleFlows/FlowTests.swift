@@ -27,11 +27,21 @@ final class FlowTests: XCTestCase {
         print("Editor status \(status.label)")
     }
 
+    private func selectFirstWord(_ app: XCUIApplication, _ field: XCUIElement) {
+        XCTAssertEqual(field.value as? String, "Keep these edits while resizing.")
+        app.typeKey(.upArrow, modifierFlags: .command)
+        for _ in 0..<4 { app.typeKey(.rightArrow, modifierFlags: .shift) }
+    }
+
+    private func checkDraft(_ field: XCUIElement, _ marker: String) {
+        XCTAssertEqual(field.value as? String, marker + " these edits while resizing.")
+    }
+
     private func checkResizing(_ expandedLayout: String) {
         let app = launch("--resize")
         let field = beginEdit(app)
         checkMedia(app, "narrow")
-        let initial = field.value as? String
+        selectFirstWord(app, field)
         var marker = ""
         for digit in 1...5 {
             // A single key triggers each geometry change. Type the next key
@@ -39,9 +49,7 @@ final class FlowTests: XCTestCase {
             app.typeText(String(digit))
             marker += String(digit)
             checkMedia(app, digit.isMultiple(of: 2) ? "narrow" : expandedLayout)
-            let text = field.value as? String ?? ""
-            XCTAssertTrue(text.contains(marker), text)
-            XCTAssertEqual(text.replacingOccurrences(of: marker, with: ""), initial)
+            checkDraft(field, marker)
         }
     }
 
@@ -58,6 +66,7 @@ final class FlowTests: XCTestCase {
         let app = launch("--duo")
         let field = beginEdit(app)
         checkMedia(app, "outer")
+        selectFirstWord(app, field)
         var marker = ""
         for turn in 0..<2 {
             for (step, angle) in [CGFloat.pi, CGFloat.pi / 2, CGFloat.zero].enumerated() {
@@ -67,7 +76,7 @@ final class FlowTests: XCTestCase {
                 let digit = String(turn * 3 + step + 1)
                 app.typeText(digit)
                 marker += digit
-                XCTAssertTrue((field.value as? String)?.contains(marker) == true)
+                checkDraft(field, marker)
             }
         }
         #else
