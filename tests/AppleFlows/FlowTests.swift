@@ -29,12 +29,17 @@ final class FlowTests: XCTestCase {
 
     private func selectFirstWord(_ app: XCUIApplication, _ field: XCUIElement) {
         XCTAssertEqual(field.value as? String, "Keep these edits while resizing.")
-        app.typeKey(.upArrow, modifierFlags: .command)
-        for _ in 0..<4 { app.typeKey(.rightArrow, modifierFlags: .shift) }
+        // Double-tap inside the first word of this English, default-size
+        // fixture. Shift-arrow events can leave just a caret on iOS.
+        let firstLine = field.coordinate(withNormalizedOffset: .zero)
+            .withOffset(CGVector(dx: 22, dy: 17))
+        firstLine.doubleTap()
+        XCTAssertTrue(app.menuItems["Copy"].waitForExistence(timeout: 5), "No selection before resizing")
     }
 
     private func checkDraft(_ field: XCUIElement, _ marker: String) {
         XCTAssertEqual(field.value as? String, marker + " these edits while resizing.")
+        print("Verified draft after \(marker.count) keystrokes")
     }
 
     private func checkResizing(_ expandedLayout: String) {
@@ -57,12 +62,27 @@ final class FlowTests: XCTestCase {
         checkResizing("two panes")
     }
 
-    func testDuoEditor() throws {
+    #if HAS_XCUI_HINGE && targetEnvironment(simulator)
+    private func setAngle(_ angle: CGFloat, on hinge: XCUIHinge) async throws {
+        // The simulator returns from the setter before the pose settles.
+        hinge.angle = angle
+        let deadline = ContinuousClock.now + .seconds(10)
+        var actual = hinge.angle
+        while abs(actual - angle) > 0.05, ContinuousClock.now < deadline {
+            try await Task.sleep(for: .milliseconds(150))
+            actual = hinge.angle
+        }
+        XCTAssertEqual(actual, angle, accuracy: 0.05)
+        print("Measured hinge \(actual) radians")
+    }
+    #endif
+
+    func testDuoEditor() async throws {
         #if HAS_XCUI_HINGE && targetEnvironment(simulator)
         let hinge = try XCTUnwrap(XCUIDevice.shared.hinge)
         let original = hinge.angle
         defer { hinge.angle = original }
-        hinge.angle = 0
+        try await setAngle(0, on: hinge)
         let app = launch("--duo")
         let field = beginEdit(app)
         checkMedia(app, "outer")
@@ -70,8 +90,7 @@ final class FlowTests: XCTestCase {
         var marker = ""
         for turn in 0..<2 {
             for (step, angle) in [CGFloat.pi, CGFloat.pi / 2, CGFloat.zero].enumerated() {
-                hinge.angle = angle
-                XCTAssertEqual(hinge.angle, angle, accuracy: 0.05)
+                try await setAngle(angle, on: hinge)
                 checkMedia(app, angle == 0 ? "outer" : "two panes")
                 let digit = String(turn * 3 + step + 1)
                 app.typeText(digit)
