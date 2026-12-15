@@ -22,9 +22,11 @@ jobs:
         run: |
           ruby scripts/validate_skills.rb
           ruby scripts/check_routes.rb
+          ruby scripts/check_routes.rb --exact
           ruby tests/test_routes.rb
           python3 -m unittest discover -s tests -p 'test_build_summary.py'
           python3 -m unittest discover -s tests -p 'test_route_local.py'
+          python3 -m unittest discover -s tests -p 'test_apple_flows.py'
 
       - name: Check whitespace
         run: |
@@ -90,5 +92,27 @@ jobs:
       - name: Reproduce an isolation diagnostic and run the cancellation demo
         run: bash scripts/check_concurrency_demo.sh
 
+      - name: Exercise legacy speech authorization with simulated decisions
+        run: bash scripts/check_legacy_speech.sh
+
       - name: Check the Lottie playback API boundary
         run: bash scripts/check_lottie.sh
+
+  flows:
+    name: SwiftUI examples (${{ matrix.device }})
+    runs-on: xcode-27
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [duo, ipad]
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Exercise the examples in a fresh simulator
+        run: |
+          export DEVELOPER_DIR=/Applications/Xcode_27.2.app/Contents/Developer
+          if [[ -d /Applications/Xcode_27.3.app ]]; then
+            export DEVELOPER_DIR=/Applications/Xcode_27.3.app/Contents/Developer
+          fi
+          xcodebuild -version
+          bash scripts/check_apple_flows.sh "${{ matrix.device }}"

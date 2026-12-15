@@ -7,6 +7,7 @@
 - "Our Duo camera preview switches to the wrong direction after closing. Audit the integration."
 - "Write a Duo readiness report. We have Xcode 26.6 and no Duo hardware yet."
 - "Our custom rendering engine hosts an iOS app. Plan Duo resizing and native control checks."
+- "After folding iPhone Duo, our draft is intact but the caret jumps and the same reference clip starts over."
 
 ## Should not activate
 

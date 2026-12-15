@@ -1,8 +1,11 @@
 # Versions and source evidence
 
-Apple source review: September 17, 2026. SDK check: November 28, 2026, using
-Xcode 27.2 (27B52) and iOS SDK 27.2. Duo runtime and physical-device behavior
-remain unverified for this package.
+The API table reflects Xcode 27.2 (27B52) and the iOS 27.2 SDK.
+[Xcode 27.3](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_3-release-notes)
+adds programmatic hinge control to UI testing. With older toolchains,
+report rotation and window resizing separately and follow the
+[manual exercise](verification.md) for hinge movement. Physical-device
+behavior remains a separate check.
 
 ## Release boundary
 

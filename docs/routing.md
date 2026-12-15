@@ -2,6 +2,12 @@
 
 Every skill has examples under **Should activate** and **Should not activate**. The scorer takes the first quoted bullet in each section, generating two checks per skill. An inclusion expects that skill as the single best match. An exclusion allows another skill or no match. It only tests whether the named skill stayed out of scope.
 
+For requests where choosing *any* other guide would be a mistake, use
+[`tests/routing_regressions.json`](../tests/routing_regressions.json). Each case
+requires an exact skill name or `null` for no selection. For example, a legacy
+recognizer callback on iOS 16 should yield `null`, while adding an iOS 26
+SpeechAnalyzer path to the same app should select the speech skill.
+
 ## 1. Export without labels
 
 Use Ruby with its standard JSON and YAML libraries from the repository root.
@@ -54,5 +60,16 @@ ruby scripts/check_routes.rb --score predictions.json
 ```
 
 Missing or extra IDs and unknown skill names are errors. Wrong choices return a nonzero exit code with the affected prompts. Report the revision, host or model, inclusion and exclusion counts, and any misses. Compare on identical prompts before revising descriptions. Add independent cases before claiming a change generalizes.
+
+## 4. Check exact decisions
+
+Use `--exact` for **both** export and scoring. The normal suite keeps its
+original case IDs. Check the first pass before trying the optional review.
+
+```bash
+ruby scripts/check_routes.rb --exact --export > "$work/exact-input.json"
+python3 scripts/route_local.py "$model" < "$work/exact-input.json" > "$work/exact-first.json"
+ruby scripts/check_routes.rb --exact --score "$work/exact-first.json"
+```
 
 CI checks fixture structure and scorer behavior without a model or credentials. It also runs a separate [Swift 6 compile and cancellation exercise](../skills/swift-concurrency-migration/examples/walkthrough.md). Correct selection alone says nothing about whether generated code works.

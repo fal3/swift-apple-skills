@@ -42,8 +42,9 @@ Review approval, or call an untested app fully ready.
 | Readiness audit or release evidence | [Verification](references/verification.md); completed [report template](references/readiness-report.md) |
 
 For a narrow task, load only its references. The [adaptive editor example](examples/AdaptiveEditor.swift)
-uses established APIs and shared edit state. It does not implement new Duo APIs
-or prove behavior on Duo hardware.
+keeps the selected document, text range and optional reference player above
+adaptive content. It keeps one navigation stack and switches the editor and
+reference clip between vertical and horizontal arrangements with `AnyLayout`.
 
 ## Work in this order
 
@@ -69,6 +70,9 @@ or prove behavior on Duo hardware.
 
 - Keep task state above layout alternatives. A resize must not create a second
   draft, restart capture, repeat a purchase, or discard a navigation path.
+- Test the same live edit through repeated closures. Compare the selected ID,
+  text range, media item and time before and after. Verify keyboard focus and
+  VoiceOver focus separately. An unchanged draft alone can hide a lost caret.
 - Treat each scene's navigation and presentation state independently. Shared
   documents need an explicit conflict policy, not a global "current window".
 - Keep every action reachable when controls overflow, a keyboard appears, or

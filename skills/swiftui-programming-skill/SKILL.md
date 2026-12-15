@@ -1,6 +1,6 @@
 ---
 name: swiftui-programming-skill
-description: Use when work involves SwiftUI view composition, state and Observation ownership, navigation, adaptive layout, toolbars, forms, SF Symbols, accessibility, previews, or SwiftUI-specific performance. Do not use for UIKit/AppKit-only work, general Swift language questions, or architecture and performance work that does not involve SwiftUI.
+description: Use for building SwiftUI views, forms, editors and toolbars on iPhone, iPad or Mac, including a single interface shared by multiple platforms. Covers state and Observation ownership, navigation, adaptive layout, SF Symbols, previews and SwiftUI performance. Exclude UIKit/AppKit-only work, general Swift, cross-platform architecture and dedicated iOS accessibility, VoiceOver or Dynamic Type fixes.
 ---
 
 # SwiftUI Programming Skill
@@ -86,6 +86,14 @@ See [the complete toolbar example](examples/example_toolbar.swift) and [prompt s
 - Keep separate interactive controls as separate accessibility elements.
 - Use semantic fonts (`.body`, `.headline`) or `@ScaledMetric`; do not claim that a fixed `.system(size:)` font scales.
 - Preserve alternatives to color, adequate interactive sizes and spacing, Reduce Motion, and Differentiate Without Color.
+- For a long failure message, put the recovery action in the same vertical
+  scroll view and keep its label independent of the explanation. Test a narrow
+  window with the largest text size. Verify the action can be scrolled into
+  view and triggered a second time after a failed attempt.
+- Keep keyboard focus and assistive focus independent. Give each field a
+  stable ID. A geometry change alone should never steal focus or restart
+  work. For a dedicated VoiceOver or Dynamic Type regression on iOS or iPadOS,
+  use the iOS accessibility guidance.
 
 ## Performance
 

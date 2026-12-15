@@ -1,6 +1,6 @@
 ---
 name: ios-accessibility-skill
-description: Use when iOS or iPadOS accessibility design, implementation, review, or testing involves VoiceOver, Voice Control, Switch Control, Full Keyboard Access, Dynamic Type, contrast, motion, focus, media alternatives, or Assistive Access. Do not use for generic visual styling or platform-neutral UI work with no accessibility requirement.
+description: Use for iOS and iPadOS accessibility work in SwiftUI or UIKit, including VoiceOver reading order and focus, controls hidden at large Dynamic Type sizes, Voice Control, Switch Control, Full Keyboard Access, contrast, motion, media alternatives and Assistive Access. Do not use for ordinary view composition, styling, or platform-neutral UI work without an accessibility requirement.
 ---
 
 # iOS Accessibility Skill
@@ -81,6 +81,28 @@ Each field remains independently editable and focusable.
 
 See [the Dynamic Type example](examples/example_dynamic_type.swift).
 
+## When a recovery action disappears
+
+Trace the full task from failure through recovery in the
+[scrollable Retry example](examples/RecoveryPanel.swift). Check both the
+layout and the interaction before closing an issue.
+
+1. Reproduce the failure in a narrow window at `.accessibility5`. Use a long
+   localized explanation. Change the text size again while the screen is open.
+2. Let the heading, message and actions scroll together. Use a flexible height
+   for multiline text. A fixed footer can cover the last row or consume the
+   whole viewport when a keyboard or overlay appears.
+3. Keep the explanation and Retry button separate. Move through them in
+   VoiceOver and check that reading the message does not activate the button.
+4. Scroll until the button is hittable. Activate it and verify the effect
+   happens once. Repeat after another failure. Check where focus lands after
+   the control disappears, including success and dismissal.
+
+An element can exist offscreen. Capture the visible result or count the actual
+callbacks as well as checking [hittability](https://developer.apple.com/documentation/xcuiautomation/xcuielement/ishittable).
+Test the outcome again with VoiceOver running. A touch pass alone leaves
+assistive activation unverified.
+
 ## Motor and input accessibility
 
 - Prefer the platform's standard control sizes. On iOS/iPadOS, aim for the default 44-by-44-point target. If a compact design uses the documented 28-by-28-point minimum, provide sufficient spacing and verify it with real input.
@@ -109,6 +131,7 @@ See [the Dynamic Type example](examples/example_dynamic_type.swift).
 
 - [Semantic VoiceOver button](examples/example_voiceover.swift)
 - [Dynamic Type layout](examples/example_dynamic_type.swift)
+- [Scrollable failure and recovery](examples/RecoveryPanel.swift)
 - [Accessibility review prompts](examples/prompts.md)
 
 Every recommendation must state relevant availability and include a fallback when the deployment target predates the API.

@@ -2,14 +2,13 @@ import AVFoundation
 import Foundation
 import Speech
 
-// The host app must provide NSSpeechRecognitionUsageDescription and
-// NSMicrophoneUsageDescription. Compile this file with buffer_converter.swift.
+// The on-device path needs NSMicrophoneUsageDescription for live capture.
+// Compile this file with buffer_converter.swift.
 @available(iOS 26.0, *)
 @MainActor
 final class LiveSpeechTranscriber {
     enum Failure: LocalizedError, Sendable {
         case alreadyRunning
-        case speechRecognitionPermissionDenied
         case microphonePermissionDenied
         case transcriberUnavailable
         case unsupportedLocale(String)
@@ -21,8 +20,6 @@ final class LiveSpeechTranscriber {
             switch self {
             case .alreadyRunning:
                 "Live transcription is already starting or running."
-            case .speechRecognitionPermissionDenied:
-                "Speech recognition permission was denied."
             case .microphonePermissionDenied:
                 "Microphone permission was denied."
             case .transcriberUnavailable:
@@ -66,7 +63,6 @@ final class LiveSpeechTranscriber {
         isStarting = true
         defer { isStarting = false }
 
-        try await requestPermissions()
         guard SpeechTranscriber.isAvailable else {
             throw Failure.transcriberUnavailable
         }
@@ -76,6 +72,11 @@ final class LiveSpeechTranscriber {
             throw Failure.unsupportedLocale(requestedLocale.identifier)
         }
 
+        try Task.checkCancellation()
+        guard await AVAudioApplication.requestRecordPermission() else {
+            throw Failure.microphonePermissionDenied
+        }
+        try Task.checkCancellation()
         let createdReservation = try await AssetInventory.reserve(locale: locale)
         ownedReservedLocale = createdReservation ? locale : nil
 
@@ -187,22 +188,6 @@ final class LiveSpeechTranscriber {
             options: .notifyOthersOnDeactivation
         )
         await releaseOwnedReservation()
-    }
-
-    private func requestPermissions() async throws {
-        let speechStatus = await withCheckedContinuation { continuation in
-            SFSpeechRecognizer.requestAuthorization { status in
-                continuation.resume(returning: status)
-            }
-        }
-        guard speechStatus == .authorized else {
-            throw Failure.speechRecognitionPermissionDenied
-        }
-
-        let microphoneGranted = await AVAudioApplication.requestRecordPermission()
-        guard microphoneGranted else {
-            throw Failure.microphonePermissionDenied
-        }
     }
 
     private func receive(_ result: SpeechTranscriber.Result) {

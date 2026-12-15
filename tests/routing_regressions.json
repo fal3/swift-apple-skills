@@ -1,0 +1,86 @@
+[
+  {
+    "prompt": "Find out why the legacy SFSpeechRecognizer authorization callback fails on an iOS 16-only target. Keep the implementation on that API.",
+    "expected": null
+  },
+  {
+    "prompt": "An iOS 16 app calls SFSpeechRecognizer.requestAuthorization. Is the callback guaranteed to update the UI on the main thread?",
+    "expected": null
+  },
+  {
+    "prompt": "Diagnose an SFSpeechRecognizer partial-results callback on an iOS 17 app that must keep the existing recognizer. No new speech engine can be introduced.",
+    "expected": null
+  },
+  {
+    "prompt": "The app only uses the older recognizer on iOS 26. Fix an SFSpeechRecognizer delegate issue without replacing the engine.",
+    "expected": null
+  },
+  {
+    "prompt": "Migrate an iOS 17 minimum app from SFSpeechRecognizer to SpeechAnalyzer on iOS 26 and keep the old recognizer as the fallback.",
+    "expected": "swift-speechanalyzer-framework-expert"
+  },
+  {
+    "prompt": "Both engines ship in one app. Audit why the iOS 26 path never selects SpeechAnalyzer while the iOS 17 SFSpeechRecognizer fallback works.",
+    "expected": "swift-speechanalyzer-framework-expert"
+  },
+  {
+    "prompt": "After stopping a live iOS 26 transcription, the last three words occasionally disappear. Audit how the app closes input and drains final results.",
+    "expected": "swift-speechanalyzer-framework-expert"
+  },
+  {
+    "prompt": "Build live iOS 26 microphone transcription with permission and audio-session handling.",
+    "expected": "swift-speechanalyzer-framework-expert"
+  },
+  {
+    "prompt": "In a macOS audio player with no speech recognition, fix a speaker pop when changing output sample rate in Core Audio. No transcription is involved.",
+    "expected": null
+  },
+  {
+    "prompt": "An iPhone Duo editor drops the insertion point and pops its navigation stack after folding twice. Keep the draft, focus and selection intact in SwiftUI.",
+    "expected": "iphone-duo-design"
+  },
+  {
+    "prompt": "The app's controls disappear behind a reserved region during a fold on iPhone Duo. Design a test matrix that does not claim physical-device coverage.",
+    "expected": "iphone-duo-design"
+  },
+  {
+    "prompt": "A single audio player restarts when the iPhone Duo layout changes between one and two panes. Keep one playback owner and preserve its time.",
+    "expected": "iphone-duo-design"
+  },
+  {
+    "prompt": "Review a UIKit camera preview whose controls flip to the wrong edge on iPhone Duo after closing and reopening the display.",
+    "expected": "iphone-duo-design"
+  },
+  {
+    "prompt": "A transcript's Retry control is unreachable at the largest Dynamic Type size on iPad. Check scrolling, VoiceOver focus order and activation.",
+    "expected": "ios-accessibility-skill"
+  },
+  {
+    "prompt": "Plan a two-pane Android layout for Microsoft Surface Duo using Kotlin and Jetpack Compose.",
+    "expected": null
+  },
+  {
+    "prompt": "On an ordinary iPhone running iOS 18, move SwiftUI selection state into a parent view so it survives pushing and popping a detail screen. No folding support is needed.",
+    "expected": "swiftui-programming-skill"
+  },
+  {
+    "prompt": "iPad users can see Retry in the SwiftUI tree but VoiceOver skips it. Audit the order of the title, explanation and action.",
+    "expected": "ios-accessibility-skill"
+  },
+  {
+    "prompt": "Two actions overlap the error text in SwiftUI at accessibility5 on iOS. Restore their reachability with Dynamic Type.",
+    "expected": "ios-accessibility-skill"
+  },
+  {
+    "prompt": "Build a basic SwiftUI form with a toolbar and a multiline draft editor for iPhone and Mac.",
+    "expected": "swiftui-programming-skill"
+  },
+  {
+    "prompt": "In my SwiftUI split view the current selection changes when I push a route. Show how to keep a stable selected document on macOS.",
+    "expected": "swiftui-programming-skill"
+  },
+  {
+    "prompt": "Check keyboard and playback continuity when an iPhone Duo user repeatedly opens and closes a document window.",
+    "expected": "iphone-duo-design"
+  }
+]

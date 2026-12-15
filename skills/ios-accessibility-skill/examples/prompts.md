@@ -8,6 +8,8 @@
 - "Review this custom control for Voice Control, Switch Control, and Full Keyboard Access."
 - "Provide Reduce Motion and Differentiate Without Color alternatives for this animation."
 - "Design an iOS 26 Assistive Access scene and keep an iOS 17 fallback."
+- "Retry exists in the SwiftUI accessibility tree but I cannot reach it at the largest iPad text size. Verify a second attempt after a failure."
+- "Check where VoiceOver lands when an error turns into a success message."
 
 ## Should not activate
 
